@@ -7,9 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ETA">
+<meta name="apple-mobile-web-app-title" content="ETA İstanbul">
 <meta name="application-name" content="ETA">
-<title>ETA</title>
+<title>ETA İstanbul</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -202,7 +202,7 @@ body.shopping #camChips,body.garaging #camChips{display:none!important}
 #rotWarn p{margin:0 0 8px;font-weight:700;opacity:.9}#rotWarn small{opacity:.6}
 #rotWarn .rwIco{font-size:64px;animation:rwTurn 1.8s ease-in-out infinite}#rotWarn .rwArr{font-size:34px;color:#00e5ff;margin-top:-8px}
 @keyframes rwTurn{0%,20%{transform:rotate(0)}55%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
-@media (orientation:portrait){body.touch #rotWarn{display:flex}}
+/* ETA v.2: dikey ekranda da oynanır — yan çevir uyarısı yok */
 
 /* v.13c: kameralar tek alanda — üstte tek düğme, dokununca liste açılır, seçince kapanır */
 #camDrop{position:fixed;display:none;z-index:13;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%)}
@@ -249,11 +249,11 @@ body.ctrlBtn.driving #joyBase{display:none!important}
 <body>
 <canvas id="gl"></canvas>
 <canvas id="hud"></canvas>
-<div id="loading"><div class="ld">ETA<br><span>şehir kuruluyor...</span></div></div>
+<div id="loading"><div class="ld">ETA İSTANBUL<br><span>şehir kuruluyor...</span></div></div>
 
 <div id="menu" class="ov">
   <div class="menuBox">
-    <div class="logo"><span class="l1">PROJE 5</span><span class="l2">ETA</span><span class="taxiSign">İSTANBUL · 3B</span></div>
+    <div class="logo"><span class="l1">PROJE 5</span><span class="l2">ETA</span><span class="taxiSign">İSTANBUL · GTA AKSİYON</span></div>
     <div class="wallet">Cüzdan: <b id="mWallet">0 ₺</b> · Rekor: <b id="mBest">0 ₺</b> · Araban: <b id="mCar">Taksi</b></div>
     <div class="btns">
       <div class="row">
@@ -332,6 +332,9 @@ body.ctrlBtn.driving #joyBase{display:none!important}
     <p><b>Yaya olarak gez:</b> Oyuna yürüyerek başla, istediğin arabaya bin.</p>
     <p><b>Yarış:</b> 3 rakiple aynı noktalardan geç, birinci bitir.</p>
     <p><b>Polis (5 yıldız):</b> Yayaya ya da polise çarpmak, polis arabası çalmak, kaza, aşırı hız ve kavga yıldız getirir. Yıldız arttıkça daha çok ve daha hızlı polis gelir. Gözden kaybol, saklan (1 yıldızda 10 sn, 5 yıldızda 20 sn) ya da garajda boyayı değiştir. <b>Hasar:</b> Sert çarpmalar arabayı yıpratır: duman, alev, PERT! Pert olunca hemen in, patlar. Garajda tamir ettir.</p>
+    <p><b>📱 Görevler (Serbest Gezinti / Yaya):</b> Mini haritanın yanındaki GÖREVLER düğmesi (klavye: <kbd>G</kbd>): VIP Koruma & Kaçış (+15.000 ₺), Özel Araç Teslimatı (+20.000 ₺), Çete Baskını (+25.000 ₺), Zamanlı Kurye (+12.000 ₺). Sarı ışık sütunu başlangıç, kırmızı hedeftir.</p>
+    <p><b>🔫 Silahlar:</b> İki yakadaki SİLAHÇI dükkânlarından (haritada 🔫) Beyzbol Sopası, 9mm Tabanca, Pompalı Tüfek, AK-47, El Bombası, mermi ve Çelik Yelek (+100 zırh) al. Sağ üstteki silah kutusuna dokun ya da <kbd>1</kbd>–<kbd>6</kbd>/<kbd>Tab</kbd>. Otomatik nişan en yakın hedefe kilitlenir.</p>
+    <p><b>🚨 Polis kademeleri:</b> 1–2★ polis arabadan iner, yaya kovalar · 3–4★ yol barikatı ve Özel Harekât ateş eder · 5★ spot ışıklı helikopter. Canın 5'e düşerse bayılır, hastanede uyanırsın.</p>
     <p>Polis arabasına çarparsan peşine düşerler. Kazandığın parayla <b>GARAJ</b>'da yeni arabalar (cabrio, spor, otobüs...) al, istediğin renge boya, güçlendir.</p>
     <button class="nb" data-act="back">TAMAM</button>
   </div>
@@ -434,7 +437,7 @@ body.ctrlBtn.driving #joyBase{display:none!important}
 </div>
 <button id="btnPause" aria-label="Duraklat">❚❚</button>
 <div id="bigMap"><canvas id="bigMapC"></canvas></div>
-<div id="rotWarn"><div class="rwIco">📱</div><div class="rwArr">↻</div><h2>TELEFONU YAN ÇEVİR</h2><p>Neon İstanbul Taksi yatay ekranda oynanır.</p><small>Telefonun ekran döndürme kilidi açık olmalı</small></div>
+<div id="rotWarn" style="display:none!important"></div>
 <div id="flash"></div>
 <script>
 /* ETA (Proje 5): kayıtlar "eta5:" önekiyle ayrı tutulur — 3 Kardeşler Taksi (Proje 2) ile aynı sitede olsa bile karışmaz */
@@ -7100,7 +7103,7 @@ const GLB_RAW = {"car_police": "H4sIAAAAAAAC/817C3xT1f34aZM0aZv2JqFvCgl9o33c3Hvz
    Tek dosya: grafikler three.js ile kodla, sesler Web Audio ile üretilir.
    Birim: 1 = 1 metre. x doğu, z güney, y yukarı.
    ===================================================================== */
-const VER = "v.1";
+const VER = "v.2";
 const MW = 2000, MH = 1400;            // harita boyutu (metre)
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 let rnd = mulberry32(170219);
@@ -10515,7 +10518,7 @@ function updatePlayer(dt) {
   if (v.stall) { inp.thr = 0; inp.nitro = false; G.nitroOn = false; v.nitroOn = false; } else if (carHP(v) < 30) { inp.thr *= 0.72; }
   let imp = 0; G.cv80 = new Map(); { const n80 = typeof subN80 === "function" ? subN80(v, dt) : 2; for (let i = 0; i < n80; i++) { drivePhysics(v, inp, dt / n80); imp = Math.max(imp, moveVehicle(v, dt / n80)); imp = Math.max(imp, hitProps(v)); if (i < n80 - 1 && typeof carHits80 === "function") carHits80(v); } } /* v.80: hıza göre alt adım */
   if (imp > 7) {
-    damageCar(v, (imp - 6) * 1.6); if (imp > 15) { G.php = (G.php === undefined ? 100 : G.php) - (imp - 13) * 2.4; G.hurtT = G.t; if (G.php <= 0) { G.php = 0; startRespawn("hastane", 1.0); } } // ağır kazada sen de yaralanırsın
+    damageCar(v, (imp - 6) * 1.6); if (imp > 15) { G.php = (G.php === undefined ? 100 : G.php) - (imp - 13) * 2.4; G.hurtT = G.t; if (G.php <= 5) { G.php = 5; startRespawn("hastane", 1.0); } } // ağır kazada sen de yaralanırsın
     G.shake = Math.max(G.shake, Math.min(1.2, imp / 22)); sfxCrash(imp / 40); buzz(Math.min(120, imp * 4));
     { const fx = v.x + Math.cos(v.a) * v.l / 2 * Math.sign(v.vf || 1), fz = v.z + Math.sin(v.a) * v.l / 2 * Math.sign(v.vf || 1); sparks(fx, v.y + 0.5, fz, 10 + imp, v.vx * 0.3, v.vz * 0.3); if (imp > 9) { shards(fx, v.y + 0.6, fz, Math.min(12, Math.round(imp * 0.5)), -v.vx * 0.2, -v.vz * 0.2, new THREE.Color(v.color).getHex()); puff(fx, v.y + 0.5, fz, 1.6, 0x9a948a); } } if (imp > 11) breakCombo(); if (imp > 8) paxSay("crash");
   }
@@ -10571,7 +10574,7 @@ function updateWalker(dt) {
   w.run = false;
   if (m > 0.1) { const run = KEY.ShiftLeft || KEY.ShiftRight || TOUCH.btn.nitro ? 1.8 : 1; w.run = run > 1; const sp = 4.6 * (hasPerk("eymen") ? 1.2 : 1) * (G.wheel ? G.wheel.k : 1) * (G.boost43 > 0 ? 1.35 : 1) * (G.posture === 1 ? 0.45 : 1) * run * (w.punchT > 0 || w.hitT > 0.5 ? 0.35 : 1) * (w.guard > 0.5 && !w.run ? 0.8 : 1), k = Math.min(1, m) / m; w.vx = mx * k * sp; w.vz = mz * k * sp; const nx = w.x + w.vx * dt, nz = w.z + w.vz * dt, h0 = heightAt(w.x, w.z) + (w.jy || 0) + 0.5; if (walkAt(nx, w.z) && !pibW45(nx, w.z, w.jy || 0) && heightAt(nx, w.z) < h0 && !railBlocks(nx, w.z, w.jy || 0)) w.x = nx; if (walkAt(w.x, nz) && !pibW45(w.x, nz, w.jy || 0) && heightAt(w.x, nz) < h0 && !railBlocks(w.x, nz, w.jy || 0)) w.z = nz; /* basamak kuralı: 0.5 m'den yükseğe tek adımda çıkılmaz (zıplayınca çıkılır) */ w.a = Math.atan2(mz, mx); w.walk += dt * 9 * run; }
   pushOutProps(w, 0.3);
-  for (const v of G.veh) { if (Math.abs(v.x - w.x) > 10 || Math.abs(v.z - w.z) > 10) continue; for (const c of circles(v)) { const dx = w.x - c[0], dz = w.z - c[1], d = Math.hypot(dx, dz), mr = c[2] + 0.35; if (d < mr && d > 0.01) { w.x += dx / d * (mr - d); w.z += dz / d * (mr - d); if (Math.hypot(v.vx, v.vz) > 6 && !(w.immT > 0)) { G.php = (G.php === undefined ? 100 : G.php) - clamp(Math.hypot(v.vx, v.vz) * 2.2, 10, 70); G.hurtT = G.t; if (G.php <= 0) { G.php = 0; startRespawn("hastane", 2.0); } knockDown(w, v.vx * 0.7 + dx / d * 2, v.vz * 0.7 + dz / d * 2, { down: 0.9 }); w.say = gpick(["Ayy!", "Ahh!", "Belim!"]); w.sayT = 1; sfxBump(0.4); buzz(80); } } } }
+  for (const v of G.veh) { if (Math.abs(v.x - w.x) > 10 || Math.abs(v.z - w.z) > 10) continue; for (const c of circles(v)) { const dx = w.x - c[0], dz = w.z - c[1], d = Math.hypot(dx, dz), mr = c[2] + 0.35; if (d < mr && d > 0.01) { w.x += dx / d * (mr - d); w.z += dz / d * (mr - d); if (Math.hypot(v.vx, v.vz) > 6 && !(w.immT > 0)) { G.php = (G.php === undefined ? 100 : G.php) - clamp(Math.hypot(v.vx, v.vz) * 2.2, 10, 70); G.hurtT = G.t; if (G.php <= 5) { G.php = 5; startRespawn("hastane", 2.0); } knockDown(w, v.vx * 0.7 + dx / d * 2, v.vz * 0.7 + dz / d * 2, { down: 0.9 }); w.say = gpick(["Ayy!", "Ahh!", "Belim!"]); w.sayT = 1; sfxBump(0.4); buzz(80); } } } }
   const near = nearestCar(w, 4); G.enterPrompt = near ? (IS_TOUCH ? "Arabaya Binmek İçin [İN/BİN] Düğmesine Bas" : "Arabaya Binmek İçin [F] Tuşuna Bas") : null; G.enterCar = near ? VT[near.type].name : null;
 }
 function nearestCar(w, maxD) { let best = null, bd = maxD; for (const v of G.veh) { if (v.wreck) continue; if (Math.abs(v.x - w.x) > 14 || Math.abs(v.z - w.z) > 14) continue; for (const c of circles(v)) { const d = Math.hypot(c[0] - w.x, c[1] - w.z) - c[2]; if (d < bd) { bd = d; best = v; } } } return best; }
@@ -11588,9 +11591,9 @@ function explodeCar(v) {
   for (const o of G.veh) { if (o === v) continue; const d = dist(o.x, o.z, x, z); if (d < 9) { const k = (9 - d) * 1.6; o.vx += (o.x - x) / (d || 1) * k; o.vz += (o.z - z) / (d || 1) * k; damageCar(o, (9 - d) * 5); } }
   if (G.pv === v) { // içindeyken patladı: dışarı fırla, can gider
     const [sx, sz] = standPoint(v); G.walker = makeWalker(sx, sz, v.a - Math.PI / 2); setSeated(v, false); G.pv = null; if (W3.headSpot) W3.headSpot.visible = false; v.parked = true; hornOff();
-    knockDown(G.walker, -Math.sin(v.a) * 9, Math.cos(v.a) * 9, { vy: 6, down: 2.2 }); G.php = (G.php === undefined ? 100 : G.php) - 45; if (G.php <= 0) { G.php = 0; startRespawn("hastane", 1.8); }
+    knockDown(G.walker, -Math.sin(v.a) * 9, Math.cos(v.a) * 9, { vy: 6, down: 2.2 }); G.php = (G.php === undefined ? 100 : G.php) - 45; if (G.php <= 5) { G.php = 5; startRespawn("hastane", 1.8); }
     popText("BOOOM!", "#ff8a2a", { sub: "Araba patladı · yeni bir araba bul", size: 44, life: 2.6 });
-  } else if (dist(x, z, (G.walker || G.pv || { x: 1e9 }).x, (G.walker || G.pv || { z: 1e9 }).z) < 7 && G.walker) { knockDown(G.walker, (G.walker.x - x) * 1.5, (G.walker.z - z) * 1.5, { vy: 4, down: 1.6 }); G.php = (G.php || 100) - 25; if (G.php <= 0) { G.php = 0; startRespawn("hastane", 1.8); } }
+  } else if (dist(x, z, (G.walker || G.pv || { x: 1e9 }).x, (G.walker || G.pv || { z: 1e9 }).z) < 7 && G.walker) { knockDown(G.walker, (G.walker.x - x) * 1.5, (G.walker.z - z) * 1.5, { vy: 4, down: 1.6 }); G.php = (G.php || 100) - 25; if (G.php <= 5) { G.php = 5; startRespawn("hastane", 1.8); } }
 }
 /* HUD: araç hasar çubuğu (hız göstergesinin yanında) */
 function drawDamageBar(c, x, y, w) {
@@ -11638,7 +11641,7 @@ function tomaUpdate(v, dt) {
   // etkisi
   const k = clamp(1 - d / 28, 0.25, 1);
   if (G.pv) { const p = G.pv; p.vx += ux * 11 * k * dt; p.vz += uz * 11 * k * dt; p.av += (Math.random() - 0.5) * 2.2 * k * dt * 6; const dmp = Math.exp(-0.5 * k * dt); p.vx *= dmp; p.vz *= dmp; damageCar(p, 2.2 * k * dt); if ((G.wetT = (G.wetT || 0) - dt) <= 0) { G.wetT = 2.5; hint("TOMA'nın suyuna yakalandın!", 0.9); buzz(60); } }
-  else if (G.walker) { const w = G.walker; G.soak = (G.soak || 0) + dt * k; w.x += ux * 2.2 * k * dt; w.z += uz * 2.2 * k * dt; if (G.soak > 1.2 && w.state !== "fall" && w.state !== "down" && w.state !== "getup") { G.soak = 0; knockDown(w, ux * 7, uz * 7, { vy: 2, down: 1.4 }); w.say = gpick(["Ahh! Su!", "Sırılsıklam oldum!", "Durun!"]); w.sayT = 1.4; G.php = (G.php === undefined ? 100 : G.php) - 8; if (G.php <= 0) { G.php = 0; startRespawn("hastane", 2); } } }
+  else if (G.walker) { const w = G.walker; G.soak = (G.soak || 0) + dt * k; w.x += ux * 2.2 * k * dt; w.z += uz * 2.2 * k * dt; if (G.soak > 1.2 && w.state !== "fall" && w.state !== "down" && w.state !== "getup") { G.soak = 0; knockDown(w, ux * 7, uz * 7, { vy: 2, down: 1.4 }); w.say = gpick(["Ahh! Su!", "Sırılsıklam oldum!", "Durun!"]); w.sayT = 1.4; G.php = (G.php === undefined ? 100 : G.php) - 8; if (G.php <= 5) { G.php = 5; startRespawn("hastane", 2); } } }
 }
 function updateSpray(dt) {
   if (!SPRAYMAT) return; let any = false;
@@ -14018,7 +14021,7 @@ function buildStadium28() { const l = LM.stadium; if (!l || !MONU.oldStand) retu
       const ng = new THREE.Group(); ng.position.set(gx, S28.PY, 0); g.add(ng); const D = 1.6 * s; const back = new THREE.Mesh(new THREE.PlaneGeometry(7.32, 2.0, 10, 4), nm); back.rotation.y = Math.PI / 2; back.position.set(D, 1.0, 0); ng.add(back);
       const top = new THREE.Mesh(new THREE.PlaneGeometry(Math.abs(D), 7.32), nm); top.rotation.x = -Math.PI / 2; top.position.set(D / 2, 2.44, 0); top.rotation.z = 0; ng.add(top); for (const z of [-3.66, 3.66]) { const sd = new THREE.Mesh(new THREE.PlaneGeometry(Math.abs(D), 2.44), nm); sd.position.set(D / 2, 1.22, z); ng.add(sd); const bp = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.0, 6), white); bp.position.set(D, 1.0, z); ng.add(bp); }
       S28.net.push({ ng, back, s, p0: back.geometry.attributes.position.array.slice() }); } }
-  /* LED reklam panoları (kayan yazı) */ { const c = mkCanvas(1024, 64), x = c.getContext("2d"), ads = [["3 KARDEŞLER TAKSİ", "#ffd000", "#0a0a14"], ["SİMİT & ÇAY", "#ffffff", "#c0262e"], ["TANTUNİ SPOR STADYUMU", "#0a2a6a", "#f2c400"], ["GOL! GOL! GOL!", "#7affc0", "#0a1a2a"]]; ads.forEach(([t, fg, bg], i) => { x.fillStyle = bg; x.fillRect(i * 256, 0, 256, 64); x.fillStyle = fg; x.font = "900 30px sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(t, i * 256 + 128, 34); });
+  /* LED reklam panoları (kayan yazı) */ { const c = mkCanvas(1024, 64), x = c.getContext("2d"), ads = [["ETA İSTANBUL", "#ffd000", "#0a0a14"], ["SİMİT & ÇAY", "#ffffff", "#c0262e"], ["TANTUNİ SPOR STADYUMU", "#0a2a6a", "#f2c400"], ["GOL! GOL! GOL!", "#7affc0", "#0a1a2a"]]; ads.forEach(([t, fg, bg], i) => { x.fillStyle = bg; x.fillRect(i * 256, 0, 256, 64); x.fillStyle = fg; x.font = "900 30px sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(t, i * 256 + 128, 34); });
     const tex = canvasTex(c, true); S28.adTex = tex; const lm = new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.9, roughness: 0.4 }), frm = stdMat({ color: 0x15171c });
     const seg = (x0, z0, x1, z1) => { const L = Math.hypot(x1 - x0, z1 - z0), ry = -Math.atan2(z1 - z0, x1 - x0), mx = (x0 + x1) / 2, mz = (z0 + z1) / 2; const bx = add(new THREE.BoxGeometry(L, 0.9, 0.18), [frm, frm, frm, frm, lm, lm], mx, S28.PY + 0.45, mz, ry); bx.castShadow = false; const t2 = tex.clone(); t2.repeat.set(L / 12, 1); t2.needsUpdate = true; S28.boards.push(t2); const m2 = lm.clone(); m2.map = t2; m2.emissiveMap = t2; bx.material = [frm, frm, frm, frm, m2, m2]; };
     seg(-29, 21, -9, 21); seg(-3, 21, 29, 21); seg(-29, -21, -16, -21); seg(-8, -21, 8, -21); seg(16, -21, 29, -21); seg(-31, -19, -31, 19); seg(31, -19, 31, 19); }
@@ -14802,7 +14805,7 @@ function finishRun(ok) {
 function saveTaxiScore() { const name = ($("oName").value || "Taksici").trim().slice(0, 14) || "Taksici"; SV.name = name; SV.taxiScores.push({ name, money: G.money, pax: G.stats.pax, date: new Date().toLocaleDateString("tr-TR") }); SV.taxiScores.sort((a, b) => b.money - a.money); SV.taxiScores = SV.taxiScores.slice(0, 10); persist(true); }
 function applyCtrl() { document.body.classList.toggle("ctrlBtn", (SV.set.ctrl || "joy") === "btn"); }
 function rotTip() { // yatay kilit: Android'de tam ekran + yatay kilit dener; iPhone'da sadece uyarı ekranı
-  if (!IS_TOUCH) return; try { const d = document.documentElement; const lock = () => { try { const p = screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape"); if (p && p.catch) p.catch(() => { }); } catch (e) { } };
+  if (!IS_TOUCH) return; try { const d = document.documentElement; const lock = () => { /* ETA v.2: ekran yönü kilitlenmez (dikey + yatay) */ };
     if (!document.fullscreenElement && d.requestFullscreen && !matchMedia("(display-mode: standalone)").matches) { const r = d.requestFullscreen({ navigationUI: "hide" }); if (r && r.then) r.then(lock).catch(() => { }); } else lock(); } catch (e) { } }
 function portraitNow() { return IS_TOUCH && innerHeight > innerWidth * 1.05; }
 addEventListener("resize", () => { if (typeof portraitNow === "function" && portraitNow() && G.state === "play") pauseGame(); }); /* v.72: portraitNow artık hep false — dikeyde oynanır */
@@ -14813,7 +14816,7 @@ function toMenu() { G.state = "menu"; clearWorld(); hornOff(); document.body.cla
 /* ---------------- Menüler ---------------- */
 let ovBack = "menu", pendingMode = null;
 function showOv(id) { document.querySelectorAll(".ov").forEach(o => o.classList.toggle("show", o.id === id)); }
-function updateMenuUI() { $("mWallet").textContent = money(SV.wallet); $("mBest").textContent = money(SV.taxiScores.length ? SV.taxiScores[0].money : 0); $("mVer").textContent = "Proje 5 · ETA · " + VER + " · 3B"; $("mCar").textContent = VT[SV.car].name; syncToggles(); }
+function updateMenuUI() { $("mWallet").textContent = money(SV.wallet); $("mBest").textContent = money(SV.taxiScores.length ? SV.taxiScores[0].money : 0); $("mVer").textContent = "Proje 5 · ETA İstanbul · " + VER + " · 3B"; $("mCar").textContent = VT[SV.car].name; syncToggles(); }
 function syncToggles() {
   document.querySelectorAll("[data-tog]").forEach(b => { const k = b.dataset.tog; b.classList.toggle("off", !SV.set[k]); });
   document.querySelectorAll("[data-time]").forEach(b => b.classList.toggle("sel", b.dataset.time === SV.set.time));
@@ -23512,9 +23515,10 @@ if (typeof spawnPed === "function") { const _sp110 = spawnPed; spawnPed = functi
 </script>
 <script>
 /* =====================================================================
-   ETA v.1 — SİLAH, ÇATIŞMA ve SİLAHÇI DÜKKANI (GTA tarzı)
+   ETA v.1–v.2 — SİLAH, ÇATIŞMA ve SİLAHÇI DÜKKANLARI (GTA tarzı)
+   v.2: Otomatik tüfek → AK-47 (ahşap dipçik, kavisli şarjör) · iki yakada birer Silahçı
    • Silah seçim kutusu (sağ üst, para/can barının altında): Yumruk, Beyzbol Sopası,
-     9mm Tabanca, Pompalı Tüfek, Otomatik Tüfek (M4), El Bombası
+     9mm Tabanca, Pompalı Tüfek, AK-47 Otomatik Tüfek, El Bombası
    • "SİLAHÇI · AV & POLİGON" dükkanı: merkezi caddede, ışıklı tabela, vitrinde silahlar,
      içerideki tezgâhta [E] Silah & Mermi Satın Al · Çelik Yelek (zırh +100)
    • Otomatik nişan (en yakın hedefe kilitlenir, kırmızı nişangâh), ATEŞ ET düğmesi,
@@ -23528,14 +23532,14 @@ const W99 = {
   bat:     { n: "Beyzbol Sopası", ic: "🏏", melee: true, price: 350, d: "Yakın dövüş · ağır darbe, geriye savurur" },
   pistol:  { n: "9mm Tabanca", ic: "🔫", dmg: 2, rate: 0.26, range: 48, spread: 0.035, price: 1500, pack: 24, packP: 90, d: "Hızlı tekli atış · orta menzil" },
   shotgun: { n: "Pompalı Tüfek", ic: "💥", dmg: 1, pellets: 7, rate: 0.85, range: 24, spread: 0.13, price: 3200, pack: 10, packP: 140, d: "Yakında çok yüksek hasar · geniş saçma" },
-  rifle:   { n: "Otomatik Tüfek (M4)", ic: "🎯", dmg: 1.4, rate: 0.1, auto: true, range: 75, spread: 0.05, price: 6500, pack: 60, packP: 220, d: "Seri atış · uzun menzil · basılı tut" },
+  rifle:   { n: "AK-47", ic: "🎯", dmg: 1.4, rate: 0.1, auto: true, range: 75, spread: 0.05, price: 6500, pack: 60, packP: 220, d: "Otomatik tüfek · seri atış · uzun menzil · basılı tut" },
   grenade: { n: "El Bombası", ic: "💣", thrown: true, pack: 2, packP: 400, d: "3 saniye sonra patlar · alan hasarı" }
 };
 const W99_ORDER = ["fist", "bat", "pistol", "shotgun", "rifle", "grenade"], W99_ARMOR_P = 600;
 function W99S() { if (!SV.w99) SV.w99 = { own: { fist: 1 }, ammo: { pistol: 0, shotgun: 0, rifle: 0, grenade: 0 }, armor: 0, cur: "fist" }; const S = SV.w99; S.own.fist = 1; if (!W99[S.cur]) S.cur = "fist"; return S; }
 function w99Has(k) { const S = W99S(); return k === "grenade" ? (S.ammo.grenade || 0) > 0 : !!S.own[k]; }
 function w99Onfoot() { return !!G.walker && !G.pv && !G.ride && G.state === "play"; }
-const WX = { ready: false, tr: [], tri: 0, mf: [], mfi: 0, gr: [], grLive: [], aimT: 0, lock: null, cand: null, candT: 0, cd: 0, gunWT: -99, polWT: -99, top: 150, lbl: "", mHeld: false, shop: null, inShop: false };
+const WX = { shops: [], ready: false, tr: [], tri: 0, mf: [], mfi: 0, gr: [], grLive: [], aimT: 0, lock: null, cand: null, candT: 0, cd: 0, gunWT: -99, polWT: -99, top: 150, lbl: "", mHeld: false, shop: null, inShop: false };
 
 /* ---------------- ses (Web Audio, her silaha özel) ---------------- */
 function w99Snd(k, vol) { try { if (!AU.ok) return; const v = vol == null ? 1 : vol, t0 = AU.ctx.currentTime;
@@ -23558,7 +23562,9 @@ function w99Gun(k, big) {
   const blk = M(0x1c1d21), gry = M(0x3a3d44), wood = M(0x7a4a24, 0.05, 0.6);
   if (k === "pistol") { add(new THREE.BoxGeometry(0.035, 0.045, 0.19), blk, 0, 0.02, 0.06); add(new THREE.BoxGeometry(0.03, 0.1, 0.045), gry, 0, -0.04, -0.01).rotation.x = -0.25; add(new THREE.BoxGeometry(0.008, 0.02, 0.03), blk, 0, -0.012, 0.02); }
   else if (k === "shotgun") { add(new THREE.CylinderGeometry(0.014, 0.014, 0.62, 8).rotateX(Math.PI / 2), blk, 0, 0.03, 0.26); add(new THREE.CylinderGeometry(0.016, 0.016, 0.3, 8).rotateX(Math.PI / 2), wood, 0, 0.0, 0.2); add(new THREE.BoxGeometry(0.04, 0.06, 0.16), gry, 0, 0.02, -0.02); add(new THREE.BoxGeometry(0.035, 0.08, 0.28), wood, 0, -0.02, -0.2).rotation.x = 0.18; }
-  else if (k === "rifle") { add(new THREE.BoxGeometry(0.045, 0.07, 0.34), blk, 0, 0.02, 0.05); add(new THREE.CylinderGeometry(0.011, 0.011, 0.3, 8).rotateX(Math.PI / 2), blk, 0, 0.035, 0.36); add(new THREE.BoxGeometry(0.03, 0.13, 0.06), gry, 0, -0.07, 0.1).rotation.x = 0.3; add(new THREE.BoxGeometry(0.03, 0.09, 0.04), blk, 0, -0.04, -0.04).rotation.x = -0.3; add(new THREE.BoxGeometry(0.04, 0.07, 0.2), gry, 0, 0.0, -0.2); add(new THREE.BoxGeometry(0.02, 0.03, 0.1), blk, 0, 0.075, 0.06); }
+  else if (k === "rifle") { /* AK-47: ahşap dipçik + el kundağı, kavisli şarjör, gaz borusu */ add(new THREE.BoxGeometry(0.045, 0.07, 0.3), blk, 0, 0.02, 0.05); add(new THREE.CylinderGeometry(0.01, 0.01, 0.34, 8).rotateX(Math.PI / 2), blk, 0, 0.03, 0.38); add(new THREE.CylinderGeometry(0.008, 0.008, 0.2, 6).rotateX(Math.PI / 2), gry, 0, 0.055, 0.3);
+    add(new THREE.BoxGeometry(0.05, 0.06, 0.17), wood, 0, 0.012, 0.27); for (let i = 0; i < 3; i++) { const m = add(new THREE.BoxGeometry(0.03, 0.05, 0.035), gry, 0, -0.06 - i * 0.04, 0.12 - i * 0.018); m.rotation.x = 0.22 + i * 0.16; }
+    add(new THREE.BoxGeometry(0.03, 0.09, 0.04), wood, 0, -0.045, -0.04).rotation.x = -0.35; const st = add(new THREE.BoxGeometry(0.04, 0.075, 0.24), wood, 0, -0.012, -0.21); st.rotation.x = 0.12; add(new THREE.BoxGeometry(0.012, 0.03, 0.02), blk, 0, 0.068, 0.5); }
   else if (k === "bat") { add(new THREE.CylinderGeometry(0.034, 0.016, 0.82, 10).rotateX(Math.PI / 2), M(0xc89a5a, 0.05, 0.55), 0, 0, 0.36); add(new THREE.CylinderGeometry(0.02, 0.02, 0.03, 10).rotateX(Math.PI / 2), M(0x202020, 0.1, 0.6), 0, 0, -0.04); }
   else if (k === "grenade") { add(new THREE.SphereGeometry(0.045, 10, 8), M(0x3e5a2a, 0.2, 0.6), 0, 0, 0.02); add(new THREE.BoxGeometry(0.02, 0.03, 0.02), gry, 0, 0.05, 0.02); }
   g.traverse(o => { if (o.isMesh) { o.castShadow = !big; o.receiveShadow = true; } }); return g;
@@ -23588,7 +23594,7 @@ function w99Fx(dt) { for (const T of WX.tr) if (T.m.visible) { T.t += dt; if (T.
 function w99Los(ax, az, bx, bz) { const d = Math.hypot(bx - ax, bz - az), n = Math.ceil(d / 1.6); for (let i = 1; i < n; i++) { const t = i / n; if (pointInBuilding(ax + (bx - ax) * t, az + (bz - az) * t)) return false; } return true; }
 function w99Target(w, range) { const fx = Math.cos(w.a), fz = Math.sin(w.a); let best = null, bs = 1e9;
   for (const p of fightTargets()) { if (!canFight(p) || p.ko) continue; const px = p.x + (p.ox || 0), pz = p.z + (p.oz || 0), dx = px - w.x, dz = pz - w.z; if (Math.abs(dx) > range || Math.abs(dz) > range) continue; const d = Math.hypot(dx, dz); if (d < 0.5 || d > range) continue;
-    const cs = (dx * fx + dz * fz) / d; if (cs < (d < 7 ? -0.3 : 0.42)) continue; let sc = d * (1.7 - cs); if (p.state === "cop" || p.state === "fight") sc *= 0.55; if (sc >= bs) continue; if (!w99Los(w.x, w.z, px, pz)) continue; bs = sc; best = { k: "p", o: p, x: px, y: heightAt(px, pz) + 1.15, z: pz, d }; }
+    const cs = (dx * fx + dz * fz) / d; if (cs < (d < 7 ? -0.3 : 0.42)) continue; let sc = d * (1.7 - cs); if (p.state === "cop" || p.state === "fight") sc *= 0.55; if (p.e2) sc *= 0.4; if (sc >= bs) continue; if (!w99Los(w.x, w.z, px, pz)) continue; bs = sc; best = { k: "p", o: p, x: px, y: heightAt(px, pz) + 1.15, z: pz, d }; }
   for (const v of G.veh) { if (v === G.pv || v.wreck || v.hidden || v.mesh && !v.mesh.visible) continue; const dx = v.x - w.x, dz = v.z - w.z; if (Math.abs(dx) > range || Math.abs(dz) > range) continue; const d = Math.hypot(dx, dz); if (d < 1.5 || d > range) continue;
     const cs = (dx * fx + dz * fz) / d; if (cs < (d < 9 ? -0.2 : 0.5)) continue; let sc = d * (1.7 - cs) * 1.5; if (v.police && v.chase) sc *= 0.6; if (sc >= bs) continue; if (!w99Los(w.x, w.z, v.x, v.z)) continue; bs = sc; best = { k: "v", o: v, x: v.x, y: (v.y || heightAt(v.x, v.z)) + (VT[v.type] ? VT[v.type].h * 0.55 : 0.9), z: v.z, d }; }
   return best; }
@@ -23675,20 +23681,23 @@ function w99Police(dt) { if (G.wanted < 3 || G.resp || G.bust) return; const me 
     if (gr() < 0.2) { G.copSay99 = G.t; hint(gpick(["🚓 Polis ateş ediyor! Siper al!", "🚓 Polis: Teslim ol! Silahını bırak!", "🚓 Polis karşılık veriyor!"]), 1.2); } } }
 
 /* ---------------- SİLAHÇI · AV & POLİGON dükkânı ---------------- */
-function w99SignTex() { const c = mkCanvas(1024, 160), x = c.getContext("2d"); x.fillStyle = "#120608"; x.fillRect(0, 0, 1024, 160); x.strokeStyle = "#ff2a3a"; x.lineWidth = 8; x.strokeRect(8, 8, 1008, 144);
-  x.font = '900 82px "Trebuchet MS",system-ui'; x.textAlign = "center"; x.textBaseline = "middle"; x.shadowColor = "#ff2030"; x.shadowBlur = 22; x.fillStyle = "#ffe8e8"; x.fillText("🔫 SİLAHÇI · AV & POLİGON", 512, 84); x.shadowBlur = 0; return canvasTex(c); }
+function w99SignTex(txt) { const c = mkCanvas(1024, 160), x = c.getContext("2d"); x.fillStyle = "#120608"; x.fillRect(0, 0, 1024, 160); x.strokeStyle = "#ff2a3a"; x.lineWidth = 8; x.strokeRect(8, 8, 1008, 144);
+  let fs = 82; x.font = '900 ' + fs + 'px "Trebuchet MS",system-ui'; while (fs > 40 && x.measureText(txt || "🔫 SİLAHÇI · AV & POLİGON").width > 960) { fs -= 4; x.font = '900 ' + fs + 'px "Trebuchet MS",system-ui'; } x.textAlign = "center"; x.textBaseline = "middle"; x.shadowColor = "#ff2030"; x.shadowBlur = 22; x.fillStyle = "#ffe8e8"; x.fillText(txt || "🔫 SİLAHÇI · AV & POLİGON", 512, 84); x.shadowBlur = 0; return canvasTex(c); }
 function w99PosterTex() { const c = mkCanvas(256, 320), x = c.getContext("2d"); x.fillStyle = "#f4efe4"; x.fillRect(0, 0, 256, 320); x.fillStyle = "#1a1a1a"; x.beginPath(); x.ellipse(128, 150, 70, 110, 0, 0, TAU); x.fill(); x.beginPath(); x.arc(128, 46, 34, 0, TAU); x.fill();
   x.strokeStyle = "#f4efe4"; x.lineWidth = 5; for (const r of [20, 45, 70]) { x.beginPath(); x.arc(128, 160, r, 0, TAU); x.stroke(); } x.fillStyle = "#e01020"; x.beginPath(); x.arc(128, 160, 10, 0, TAU); x.fill(); x.fillStyle = "#1a1a1a"; x.font = "900 26px system-ui"; x.textAlign = "center"; x.fillText("POLİGON", 128, 305); return canvasTex(c); }
-function w99FindLot() { const W = 13, D = 10; let best = null, bs = 1e9;
-  for (const e of LIVE_EDGES) { if (e.dead || e.bridge || e.type === "kopru" || (e.type !== "cadde" && e.type !== "ana") || e.len < 40) continue; const mx = (e.a.x + e.b.x) / 2, mz = (e.a.z + e.b.z) / 2; if (Math.hypot(mx - 1000, mz - 620) > 460) continue;
-    for (let t = e.a.r + W / 2 + 4; t < e.len - e.b.r - W / 2 - 4; t += 3) for (const sd of [1, -1]) { const cx = e.a.x + e.dx * t, cz = e.a.z + e.dz * t, sc = Math.hypot(cx - 1000, cz - 620); if (sc >= bs) continue; const nx = -e.dz * sd, nz = e.dx * sd, off0 = e.hw + 3.0; let ok = true, hmin = 1e9, hmax = -1e9, hs = [];
+function w99FindLot(CX, CZ, CR) { CX = CX || 1000; CZ = CZ || 620; CR = CR || 460; const W = 13, D = 10; let best = null, bs = 1e9;
+  for (const e of LIVE_EDGES) { if (e.dead || e.bridge || e.type === "kopru" || (e.type !== "cadde" && e.type !== "ana") || e.len < 40) continue; const mx = (e.a.x + e.b.x) / 2, mz = (e.a.z + e.b.z) / 2; if (Math.hypot(mx - CX, mz - CZ) > CR) continue;
+    for (let t = e.a.r + W / 2 + 4; t < e.len - e.b.r - W / 2 - 4; t += 3) for (const sd of [1, -1]) { const cx = e.a.x + e.dx * t, cz = e.a.z + e.dz * t, sc = Math.hypot(cx - CX, cz - CZ); if (sc >= bs) continue; const nx = -e.dz * sd, nz = e.dx * sd, off0 = e.hw + 3.0; let ok = true, hmin = 1e9, hmax = -1e9, hs = [];
       for (let i = 0; i <= 6 && ok; i++) for (let j = 0; j <= 5 && ok; j++) { const u = -W / 2 + W * i / 6, v = off0 + D * j / 5, x = cx + e.dx * u + nx * v, z = cz + e.dz * u + nz * v;
         { const hh = heightAt(x, z); hs.push(hh); if (hh < hmin) hmin = hh; if (hh > hmax) hmax = hh; if (hmax - hmin > 0.45) ok = false; }
         if (!isLand(x, z) || inExclusion(x, z, 3) || pointInBuilding(x, z) || inCivicRes(x, z, 2) || PARKS.some(p => dist(x, z, p.x, p.z) < p.r + 2)) ok = false; else for (const o of edgesNear(x, z)) if (o !== e && segDist(x, z, o.a.x, o.a.z, o.b.x, o.b.z) < o.hw + 3) { ok = false; break; } if (ok) for (const n of [e.a, e.b]) if (dist(n.x, n.z, x, z) < n.r + 4) ok = false; }
-      if (!ok) continue; const fx = cx + nx * off0, fz = cz + nz * off0; if (typeof SHOPS !== "undefined" && SHOPS.some(s => dist(s.x, s.z, fx, fz) < 14)) continue; if (typeof STANDS !== "undefined" && STANDS.some(s => dist(s.x, s.z, fx, fz) < 12)) continue; if (typeof BUS_STOPS !== "undefined" && BUS_STOPS.some(s => dist(s.x, s.z, fx, fz) < 12)) continue;
+      if (!ok) continue; const fx = cx + nx * off0, fz = cz + nz * off0; if (typeof SHOPS !== "undefined" && SHOPS.some(s => dist(s.x, s.z, fx, fz) < 14)) continue; if (WX.shops.some(s => s.g && dist(s.x, s.z, fx, fz) < 120)) continue; if (typeof STANDS !== "undefined" && STANDS.some(s => dist(s.x, s.z, fx, fz) < 12)) continue; if (typeof BUS_STOPS !== "undefined" && BUS_STOPS.some(s => dist(s.x, s.z, fx, fz) < 12)) continue;
       hs.sort((a, b) => a - b); bs = sc; best = { x: fx, z: fz, ux: e.dx, uz: e.dz, nx, nz, W, D, y: hs[hs.length >> 1] }; } }  /* düz zemin: basamaklı / eğimli arsa seçilmez */
   return best; }
-function w99BuildShop() { if (WX.shop || typeof LIVE_EDGES === "undefined") return; const L = w99FindLot(); if (!L) { WX.shop = { none: true }; return; } WX.shop = L;
+/* v.2: iki yaka — Avrupa (Karaköy) ve Anadolu (Üsküdar–Kadıköy) */
+const W99_SHOPS = [{ cx: 1000, cz: 620, r: 460, name: "Silahçı · Av & Poligon", sign: "🔫 SİLAHÇI · AV & POLİGON", side: "Avrupa Yakası" }, { cx: 1650, cz: 800, r: 360, name: "Silahçı · Anadolu Av Bayii", sign: "🔫 SİLAHÇI · ANADOLU AV BAYİİ", side: "Anadolu Yakası" }];
+function w99BuildShop() { if (WX.shop || typeof LIVE_EDGES === "undefined") return; WX.shop = { none: true }; for (const S of W99_SHOPS) { try { const L = w99BuildOne(S); if (L) { WX.shops.push(L); if (WX.shop.none) WX.shop = L; } } catch (e) { console.warn("w99 shop", e); } } }
+function w99BuildOne(SP) { const L = w99FindLot(SP.cx, SP.cz, SP.r); if (!L) return null; L.name = SP.name; L.side = SP.side;
   const g = new THREE.Group(), W = L.W, D = L.D, Hh = 4.4; g.position.set(L.x, L.y + 0.02, L.z); g.rotation.y = Math.atan2(L.nx, L.nz); /* yerel z = içeri (cadde → dükkân) */
   /* yerel → dünya dönüşümünü doğrula */ const loc = (u, v) => [L.x + L.ux * u + L.nx * v, L.z + L.uz * u + L.nz * v]; L.loc = loc;
   const wallM = stdMat({ color: 0x6a5a52, roughness: 0.8, transparent: true, opacity: 1 }), inM = stdMat({ color: 0xd8d2c8, roughness: 0.9, transparent: true, opacity: 1 }), trim = stdMat({ color: 0x1a1a1e, roughness: 0.4, metalness: 0.5 }), wood = stdMat({ color: 0x6a3e1e, roughness: 0.55 });
@@ -23702,7 +23711,7 @@ function w99BuildShop() { if (WX.shop || typeof LIVE_EDGES === "undefined") retu
   for (const s of [-1, 1]) { const cx = s * (dw / 2 + vw / 2); box(vw, 0.6, 0.3, wallM, cx, 0.3, 0.15); const gl = new THREE.Mesh(new THREE.PlaneGeometry(vw, 2.6), glass); gl.position.set(cx, 1.9, 0.16); g.add(gl); box(vw, 0.12, 0.34, trim, cx, 3.25, 0.15); box(0.12, 2.8, 0.34, trim, cx - s * vw / 2, 1.9, 0.15); }
   box(W, 1.0, 0.3, wallM, 0, Hh - 0.5, 0.15); box(0.14, 3.3, 0.34, trim, -dw / 2, 1.65, 0.15); box(0.14, 3.3, 0.34, trim, dw / 2, 1.65, 0.15);
   /* çatı */ box(W + 0.4, 0.3, D + 0.4, trim, 0, Hh + 0.15, D / 2); const ceil = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.6, D - 0.6).rotateX(Math.PI / 2), inM); ceil.position.set(0, Hh - 0.02, D / 2); g.add(ceil);
-  /* ışıklı tabela */ const sm = new THREE.MeshStandardMaterial({ map: w99SignTex(), emissiveMap: null, emissive: 0xffffff, emissiveIntensity: 0.0, roughness: 0.4 }); sm.emissiveMap = sm.map; L.signM = sm;
+  /* ışıklı tabela */ const sm = new THREE.MeshStandardMaterial({ map: w99SignTex(SP.sign), emissiveMap: null, emissive: 0xffffff, emissiveIntensity: 0.0, roughness: 0.4 }); sm.emissiveMap = sm.map; L.signM = sm;
   const sb = new THREE.Mesh(new THREE.BoxGeometry(W - 0.6, 1.25, 0.25), [trim, trim, trim, trim, trim, sm]); sb.position.set(0, Hh + 1.0, 0.0); /* tabela caddeye bakar (yerel −z) */ g.add(sb);
   const neon = new THREE.Mesh(new THREE.BoxGeometry(W - 0.4, 0.06, 0.06), new THREE.MeshBasicMaterial({ color: 0xff2a3a, toneMapped: false })); neon.position.set(0, Hh + 0.32, -0.05); g.add(neon);
   /* tavan lambaları (yalnız parlak yüzey, gerçek ışık yok → performans) */ for (const x of [-3.5, 0, 3.5]) { const l = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.4).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xfff4d8, toneMapped: false })); l.position.set(x, Hh - 0.05, D / 2); g.add(l); }
@@ -23721,18 +23730,19 @@ function w99BuildShop() { if (WX.shop || typeof LIVE_EDGES === "undefined") retu
   /* çarpışma kutuları (yerel u,v): duvarlar + tezgâh; kapı boşluğu açık */
   L.walls = [[-W / 2, W / 2, D - 0.35, D + 0.05], [-W / 2, -W / 2 + 0.4, 0, D], [W / 2 - 0.4, W / 2, 0, D], [-W / 2, -dw / 2, -0.05, 0.4], [dw / 2, W / 2, -0.05, 0.4], [-3.3, 3.3, D - 2.7, D - 1.7]];
   L.counter = loc(0, D - 3.3); L.door = loc(0, -0.6);
-  try { if (typeof PK93 !== "undefined" && PK93.poi) PK93.poi.push({ k: "gun", icon: "🔫", name: "Silahçı · Av & Poligon", x: L.x + L.nx * D / 2, z: L.z + L.nz * D / 2, col: "#ff3a3a" }); } catch (e) { }
-}
-function w99Local(x, z) { const L = WX.shop; if (!L || !L.loc) return null; const dx = x - L.x, dz = z - L.z; return [dx * L.ux + dz * L.uz, dx * L.nx + dz * L.nz]; }
-{ const _pib99 = pointInBuilding; pointInBuilding = function (x, z) { if (_pib99(x, z)) return true; const L = WX.shop; if (!L || !L.walls) return false; const dx = x - L.x, dz = z - L.z; if (Math.abs(dx) > 16 || Math.abs(dz) > 16) return false;
-  const u = dx * L.ux + dz * L.uz, v = dx * L.nx + dz * L.nz; for (const r of L.walls) if (u > r[0] - 0.25 && u < r[1] + 0.25 && v > r[2] - 0.25 && v < r[3] + 0.25) return true; return false; }; }
-{ const _pb99 = typeof poiBuild93 === "function" ? poiBuild93 : null; if (_pb99) poiBuild93 = function () { const r = _pb99.apply(this, arguments); try { const L = WX.shop; if (L && L.loc && PK93.poi && !PK93.poi.some(q => q.k === "gun")) PK93.poi.push({ k: "gun", icon: "🔫", name: "Silahçı · Av & Poligon", x: L.x + L.nx * L.D / 2, z: L.z + L.nz * L.D / 2, col: "#ff3a3a" }); } catch (e) { } return r; }; }
-function w99ShopTick(dt) { const L = WX.shop; if (!L || !L.g) return; const w = G.walker, cam = camera.position, near = Math.abs(L.x - cam.x) < 140 && Math.abs(L.z - cam.z) < 140; L.g.visible = near; if (!near) return;
+  try { if (typeof PK93 !== "undefined" && PK93.poi) PK93.poi.push({ k: "gun", icon: "🔫", name: L.name, x: L.x + L.nx * D / 2, z: L.z + L.nz * D / 2, col: "#ff3a3a" }); } catch (e) { }
+  return L; }
+function w99Local(x, z, L) { L = L || WX.shop; if (!L || !L.loc) return null; const dx = x - L.x, dz = z - L.z; return [dx * L.ux + dz * L.uz, dx * L.nx + dz * L.nz]; }
+{ const _pib99 = pointInBuilding; pointInBuilding = function (x, z) { if (_pib99(x, z)) return true; for (const L of WX.shops) { if (!L.walls) continue; const dx = x - L.x, dz = z - L.z; if (Math.abs(dx) > 16 || Math.abs(dz) > 16) continue;
+  const u = dx * L.ux + dz * L.uz, v = dx * L.nx + dz * L.nz; for (const r of L.walls) if (u > r[0] - 0.25 && u < r[1] + 0.25 && v > r[2] - 0.25 && v < r[3] + 0.25) return true; } return false; }; }
+{ const _pb99 = typeof poiBuild93 === "function" ? poiBuild93 : null; if (_pb99) poiBuild93 = function () { const r = _pb99.apply(this, arguments); try { for (const L of WX.shops) if (L && L.loc && PK93.poi && !PK93.poi.some(q => q.k === "gun" && q.name === L.name)) PK93.poi.push({ k: "gun", icon: "🔫", name: L.name, x: L.x + L.nx * L.D / 2, z: L.z + L.nz * L.D / 2, col: "#ff3a3a" }); } catch (e) { } return r; }; }
+function w99ShopTick(dt) { for (const L of WX.shops) w99ShopTick1(L, dt); }
+function w99ShopTick1(L, dt) { if (!L || !L.g) return; const w = G.walker, cam = camera.position, near = Math.abs(L.x - cam.x) < 140 && Math.abs(L.z - cam.z) < 140 && !G.indoor; L.g.visible = near; if (!near) return;
   L.signM.emissiveIntensity = 0.55 + NIGHT * 1.1 + Math.sin(G.t * 6) * 0.05; L.spr.position.y = 1.9 + Math.sin(G.t * 2.5) * 0.12;
-  const lc = w ? w99Local(w.x, w.z) : null, inside = !!lc && lc[0] > -L.W / 2 && lc[0] < L.W / 2 && lc[1] > 0.3 && lc[1] < L.D; if (inside !== WX.inShopArea) { WX.inShopArea = inside; for (const m of L.wallMats) { m.opacity = inside ? 0.25 : 1; m.depthWrite = !inside; m.needsUpdate = true; } if (inside) hint("🔫 SİLAHÇI · AV & POLİGON — tezgâha yaklaş", 1.8); }
+  const lc = w ? w99Local(w.x, w.z, L) : null, inside = !!lc && lc[0] > -L.W / 2 && lc[0] < L.W / 2 && lc[1] > 0.3 && lc[1] < L.D; if (inside !== !!L.inArea) { L.inArea = inside; WX.inShopArea = WX.shops.some(q => q.inArea); for (const m of L.wallMats) { m.opacity = inside ? 0.25 : 1; m.depthWrite = !inside; m.needsUpdate = true; } if (inside) hint("🔫 " + L.name.toLocaleUpperCase("tr") + " — tezgâha yaklaş", 1.8); }
   L.mk.visible = !G.pv; }
-{ const _us99 = updateShops; updateShops = function (dt) { const r = _us99.apply(this, arguments); try { const L = WX.shop, w = G.walker; if (L && L.counter && w && !walkerBusy(w) && G.state === "play" && !G.interact && dist(w.x, w.z, L.counter[0], L.counter[1]) < 1.7)
-  G.interact = { txt: (IS_TOUCH ? "[AL/GİR] " : "[E] ") + "Silah & Mermi Satın Al", col: "#ff3a3a", fn: () => w99OpenShop() }; } catch (e) { } return r; }; }
+{ const _us99 = updateShops; updateShops = function (dt) { const r = _us99.apply(this, arguments); try { const w = G.walker; for (const L of WX.shops) if (L && L.counter && w && !walkerBusy(w) && G.state === "play" && !G.interact && dist(w.x, w.z, L.counter[0], L.counter[1]) < 1.7)
+  G.interact = { txt: (IS_TOUCH ? "[AL/GİR] " : "[E] ") + "Silah & Mermi Satın Al", col: "#ff3a3a", fn: () => w99OpenShop(L) }; } catch (e) { } return r; }; }
 { const _wb99 = walkerBusy; walkerBusy = function (w) { return _wb99(w) || WX.inShop; }; }
 
 /* ---------------- arayüz: silah kutusu, seçim tekerleği, dükkân menüsü ---------------- */
@@ -23767,7 +23777,7 @@ function w99Wheel(on) { const wh = $("w99wh"); if (!wh) return; if (!on) { wh.cl
     h += `<div class="sl ${S.cur === k ? "cur" : ""} ${has ? "" : "lock"}" data-k="${k}" style="left:${x}%;top:${y}%"><i>${has ? D.ic : "🔒"}</i>${D.n}<small>${has ? am : "Silahçıdan al"}</small></div>`; });
   const D = W99[S.cur]; h += `<div class="mid">${D.ic} ${D.n}<small>${D.d}</small><small>🛡️ Zırh: ${Math.round(S.armor)}</small></div>`; R.innerHTML = h; wh.classList.add("on"); }
 function w99Select(k) { if (!W99[k]) return; if (!w99Has(k)) { hint("🔒 " + W99[k].n + " — SİLAHÇI'dan satın al (haritada 🔫)", 1.8); try { w99Snd("empty"); } catch (e) { } return; } const S = W99S(); S.cur = k; persist(); try { sfxClick(); } catch (e) { } popText(W99[k].ic + " " + W99[k].n.toUpperCase(), "#ffd23a", { size: 22, life: 0.9 }); w99Hand(); }
-function w99OpenShop() { WX.inShop = true; w99RenderShop(); $("w99sh").classList.add("on"); try { sfxDoor(); } catch (e) { } }
+function w99OpenShop(L) { WX.inShop = true; WX.curShop = L || WX.shop; try { $("w99sh").querySelector("h3").textContent = "🔫 " + (WX.curShop && WX.curShop.name ? WX.curShop.name.toLocaleUpperCase("tr") : "SİLAHÇI · AV & POLİGON"); } catch (e) { } w99RenderShop(); $("w99sh").classList.add("on"); try { sfxDoor(); } catch (e) { } }
 function w99CloseShop() { WX.inShop = false; $("w99sh").classList.remove("on"); try { sfxDoor(); } catch (e) { } }
 function w99RenderShop() { const S = W99S(), sh = $("w99sh"); sh.querySelector(".wl").textContent = "Cüzdan: " + money(SV.wallet) + " · Zırh: " + Math.round(S.armor) + "/100"; let h = "";
   const row = (ic, n, d, lbl, key, dis, own) => `<div class="it"><i>${ic}</i><div><b>${n}</b><small>${d}</small></div><button type="button" data-b="${key}" class="${own ? "own" : ""}" ${dis ? "disabled" : ""}>${lbl}</button></div>`;
@@ -23782,7 +23792,7 @@ function w99Buy(key) { const S = W99S(), [t, k] = key.split(":"); let cost = 0, 
   else if (t === "ammo") { const D = W99[k]; cost = D.packP; if (SV.wallet < cost) return; S.ammo[k] = (S.ammo[k] || 0) + D.pack; if (k === "grenade") S.own.grenade = 1; msg = "+" + D.pack + " " + (k === "grenade" ? "el bombası" : "mermi"); }
   else if (t === "armor") { cost = W99_ARMOR_P; if (SV.wallet < cost || S.armor >= 100) return; S.armor = 100; msg = "Çelik Yelek giyildi · Zırh 100"; }
   SV.wallet -= cost; persist(true); try { sfxCash(); } catch (e) { } popText(msg.toUpperCase(), "#7affa0", { sub: "−" + money(cost), size: 22, life: 1.4 }); w99RenderShop(); w99Hand(); }
-function w99UiTick() { const b = $("w99btn"); if (!b) return; const on = G.state === "play" && !G.resp; document.body.classList.toggle("w99on", on); if (!on) return; const S = W99S(), D = W99[S.cur];
+function w99UiTick() { const b = $("w99btn"); if (!b) return; const on = G.state === "play" && !G.resp && !WX.hideBtn; document.body.classList.toggle("w99on", on); if (!on) return; const S = W99S(), D = W99[S.cur];
   const key = S.cur + "|" + (S.ammo[S.cur] || 0) + "|" + Math.round(S.armor) + "|" + Math.round(WX.top); if (key !== WX.uiKey) { WX.uiKey = key; b.querySelector("i").textContent = D.ic; b.querySelector("b").textContent = D.n.toLocaleUpperCase("tr");
     b.querySelector("small").textContent = D.melee ? "Silah seç ▾" : D.thrown ? (S.ammo.grenade || 0) + " adet" : (S.ammo[S.cur] || 0) + " mermi"; b.querySelector("u").style.width = clamp(S.armor, 0, 100) + "%"; b.querySelector(".ar").style.display = S.armor > 0 ? "" : "none"; b.style.top = Math.round(WX.top + 6) + "px"; }
   /* VUR → ATEŞ ET 🔫 */ const gun = !D.melee, lbl = (G.walker ? "w" : "d") + (gun ? (D.thrown ? "g" : "f") : S.cur) + (typeof HUD70 !== "undefined" && HUD70.on ? 1 : 0) + (G.wkLbl ? 1 : 0) + (typeof UI66 !== "undefined" && UI66.mode || "");
@@ -23813,5 +23823,354 @@ function w99Tick(dt) { w99Init(); w99Ui(); if (!WX.shop && typeof L65 !== "undef
     c.beginPath(); for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { c.moveTo(x * (R + 7), y * (R + 7)); c.lineTo(x * (R - 6), y * (R - 6)); } c.stroke(); c.fillStyle = "#ff2030"; c.beginPath(); c.arc(0, 0, 2.6, 0, TAU); c.fill(); c.restore(); } catch (e) { } return r; }; }
 </script>
 
+<script>
+/* =====================================================================
+   ETA v.2 — İSTANBUL GTA AKSİYON
+   1) 📱 GÖREVLER telefonu (mini haritanın yanında): 4 görev türü
+      • VIP Koruma & Kaçış (+15.000 ₺) • Özel Araç Teslimatı (+20.000 ₺)
+      • Bölge Temizleme · Çete Baskını (+25.000 ₺) • Zamanlı Kurye (+12.000 ₺)
+      Başlangıç noktası haritada ve şehirde sarı, hedef kırmızı ışık sütunuyla görünür.
+      Görevler Serbest Gezinti ve Yaya Olarak Gez modlarında açılır.
+   2) Polis kademeleri: 1–2★ polis arabası durur, 2 memur iner ve yaya kovalar (v.89),
+      3–4★ yol barikatı + zırhlı ÖZEL HAREKAT timi (ateş eder), 5★ spot ışıklı POLİS HELİKOPTERİ.
+   3) Kademeli araç patlaması: vurulan araç önce duman, sonra alev, 5 sn sonra patlar;
+      patlama çevresine hasar verir, yanındaki aracı da tutuşturabilir (zincirleme).
+   4) Can hiçbir durumda oyunu kapatmaz: 5'e düşünce bayılırsın, hastane önünde uyanırsın.
+   5) Duraklat menüsü: 🧭 SIKIŞMADAN KURTUL (en yakın açık yola/kaldırıma taşır).
+   Performans: karakterler, işaretler, helikopter, efektler havuzdan; gerçek ışık yok,
+   gölge yok; 105 m ötesi ve iç mekânda gizlenir.
+   ===================================================================== */
+const E2 = { act: [], pool: { gang: [], swat: [], vip: [] }, mis: null, rb: null, rbT: -99, swT: 0, vans: [], heli: null, ui: false, mk: null, uiT: 0, hudKey: "", gWT: -99, swWT: -99, warm: 0, err: 0 };
+const E2M = {
+  vip:   { n: "VIP Koruma & Kaçış", ic: "🕴️", pay: 15000, col: "#ffd23a", d: "İşadamını arabana al, polis barikatlarından kaçarak güvenli eve götür." },
+  car:   { n: "Özel Araç Teslimatı", ic: "🏎️", pay: 20000, col: "#ffb000", d: "Altın renkli lüks spor arabayı hasarsız limana teslim et. Hasar ödülü düşürür." },
+  gang:  { n: "Bölge Temizleme · Çete Baskını", ic: "💀", pay: 25000, col: "#ff3a3a", d: "İşaretli bölgedeki silahlı çeteyi etkisiz hale getir. Çete sana ateş eder!" },
+  kurye: { n: "Zamanlı Kurye", ic: "📦", pay: 12000, col: "#3ad0ff", d: "Paketi depodan al, süre bitmeden 3 noktaya bırak." }
+};
+const E2_ORDER = ["vip", "car", "gang", "kurye"];
+function e2SV() { if (!SV.e2) SV.e2 = { done: { vip: 0, car: 0, gang: 0, kurye: 0 }, earned: 0 }; return SV.e2; }
+function e2Me() { return G.pv || G.walker; }
+function e2Ok() { return G.state === "play" && G.mode === "cruise"; }
+function e2Place(x, z) { let b = null, bd = 1e9; for (const d of DISTRICTS) { const q = dist(x, z, d.x, d.z); if (q < bd) { bd = q; b = d; } } return b ? b.name : "İstanbul"; }
+function e2Spd(o) { return o ? Math.hypot(o.vx || 0, o.vz || 0) : 0; }
+function e2Fmt(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+
+/* ---------------- yol / kaldırım noktası bul ---------------- */
+function e2RoadPt(cx, cz, minD, maxD, lane) {
+  const L = typeof LIVE_EDGES !== "undefined" && LIVE_EDGES.length ? LIVE_EDGES : EDGES;
+  for (let pass = 0; pass < 3; pass++) { const a = minD * (pass ? 0.8 : 1), b = maxD * (1 + pass * 0.5);
+    for (let k = 0; k < 90; k++) { const e = L[(Math.random() * L.length) | 0]; if (!e || e.dead || e.bridge || e.type === "kopru" || e.len < 30) continue;
+      const t0 = (e.a.r + 7) / e.len, t1 = 1 - (e.b.r + 7) / e.len; if (t1 <= t0) continue; const t = t0 + Math.random() * (t1 - t0), cx2 = e.a.x + e.dx * e.len * t, cz2 = e.a.z + e.dz * e.len * t, d = dist(cx2, cz2, cx, cz); if (d < a || d > b) continue;
+      const sd = Math.random() < 0.5 ? 1 : -1, nx = -e.dz * sd, nz = e.dx * sd, off = lane ? e.hw * 0.45 : e.hw + 1.4, x = cx2 + nx * off, z = cz2 + nz * off;
+      if (!isLand(x, z) || pointInBuilding(x, z) || !walkAt(x, z) || inCivicRes(x, z, 1)) continue; if (lane && pointInBuilding(cx2 + nx * (e.hw + 1.4), cz2 + nz * (e.hw + 1.4)) && false) continue;
+      return { x, z, rx: cx2, rz: cz2, a: Math.atan2(e.dz, e.dx) + (sd < 0 ? Math.PI : 0), e, nx, nz, name: e2Place(x, z) }; } }
+  return null; }
+
+/* ---------------- görev karakterleri (havuz) ---------------- */
+function e2Look(role) { const L = randomLook("m"); L.old = false; L.kid = false; L.skirt = null; L.shorts = false; L.beard = gr() < 0.35 && role === "gang"; L.must = false;
+  if (role === "gang") { L.shirt = gpick([0x161616, 0x2a2a2e, 0x3a0f12]); L.jacket = gpick([0xb3121f, 0x8a0d16, 0x1c1c1c]); L.sleeve = true; L.pants = gpick([0x22252c, 0x2c3440, 0x14161a]); L.hatT = "bere"; L.hatC = L.hat = 0xb3121f; L.glasses = gr() < 0.5; L.glassT = "gunes"; }
+  else if (role === "swat") { L.shirt = 0x1b1e24; L.jacket = 0x262a31; L.sleeve = true; L.pants = 0x1b1e24; L.shoes = 0x0c0c0e; L.hatT = null; L.glasses = true; L.glassT = "gunes"; L.beard = false; L.hs = "buzz"; L.h = 1.04; }
+  else { L.shirt = 0xf2f2f2; L.jacket = 0x1a1a24; L.sleeve = true; L.pants = 0x1a1a24; L.shoes = 0x0c0c0e; L.glasses = true; L.glassT = "gunes"; L.hatT = null; L.hs = "short"; L.h = 1.0; }
+  return L; }
+function e2Mesh(role) { const P = E2.pool[role], cap = role === "gang" ? 8 : role === "swat" ? 7 : 1; let m = P.find(q => !q.used);
+  if (!m) { if (P.length >= cap) return null; m = e2MakeMesh(role); P.push(m); }
+  m.used = true; m.g.visible = true; return m; }
+function e2MakeMesh(role) { const look = e2Look(role), g = makeCharMesh(look); g.visible = false; g.userData.noCull = true; g.userData.noMerge = true; g.traverse(o => { if (o.isMesh) o.castShadow = false; }); scene.add(g);
+  const n = g.userData.rig, inv = 1 / (g.userData.h || 1); let gk = null;
+  if (role !== "vip") { gk = role === "swat" ? "rifle" : gpick(["pistol", "rifle", "pistol", "shotgun", "pistol"]); const gun = w99Gun(gk); gun.rotation.set(Math.PI / 2, 0, 0); gun.position.set(0, -0.05, 0.02); gun.scale.multiplyScalar(inv); gun.traverse(o => { if (o.isMesh) o.castShadow = false; }); n.hdR.add(gun); }
+  if (role === "swat") { /* kask + vizör + yelek */ const hm = stdMat({ color: 0x15171b, roughness: 0.45, metalness: 0.3 }), helm = new THREE.Mesh(new THREE.SphereGeometry(0.152, 14, 8, 0, TAU, 0, Math.PI * 0.56), hm); helm.position.set(0, 0.115, -0.006); helm.scale.set(1, 0.92, 1.06); n.head.add(helm);
+    const vis = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.05, 0.03), stdMat({ color: 0x0a0a0c, roughness: 0.2, metalness: 0.6 })); vis.position.set(0, 0.07, 0.135); n.head.add(vis);
+    const vest = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.36, 0.27), stdMat({ color: 0x2c3038, roughness: 0.8 })); vest.position.set(0, 0.17, 0.0); n.torso.add(vest);
+    const c = mkCanvas(256, 64), x = c.getContext("2d"); x.fillStyle = "#2c3038"; x.fillRect(0, 0, 256, 64); x.fillStyle = "#f2f2f2"; x.font = "900 34px system-ui"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("POLİS", 128, 34);
+    const tag = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.075), new THREE.MeshBasicMaterial({ map: canvasTex(c) })); tag.position.set(0, 0.2, -0.137); tag.rotation.y = Math.PI; n.torso.add(tag); const tag2 = tag.clone(); tag2.position.z = 0.137; tag2.rotation.y = 0; n.torso.add(tag2); }
+  if (role === "gang") { const bd = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.08, 0.04), stdMat({ color: 0xb3121f, roughness: 0.8 })); bd.position.set(0, 0.06, 0.122); n.head.add(bd); } /* ağız-burun bandanası */
+  return { g, used: false, gk, role }; }
+function e2Spawn(role, x, z, opt) { const m = e2Mesh(role); if (!m) return null; const look = m.g.userData.look, p = makePerson(x, z, look);
+  Object.assign(p, { e2: true, role, m, gk: m.gk, state: "e2", hp: role === "swat" ? 7 : role === "gang" ? 5 : 3, ko: false, dead: false, cd: GR(1.0, 2.4), aimT: 0, aggro: role === "swat", home: false, run: false, hx: x, hz: z, t: GR(0.5, 2), hidden: false, born: G.t, burst: 0 }, opt || {}); E2.act.push(p); return p; }
+function e2Free(p) { const i = E2.act.indexOf(p); if (i >= 0) E2.act.splice(i, 1); if (p.m) { p.m.used = false; p.m.g.visible = false; } p.hidden = true; p.dead = true; }
+function e2FreeAll(role) { for (const p of E2.act.slice()) if (!role || p.role === role) e2Free(p); }
+/* şehir kurulunca havuzu sessizce ısıt (oyun sırasında takılma olmasın) */
+function e2Warm() { if (E2.warm >= 10 || typeof L65 === "undefined" || !L65.done || typeof scene === "undefined") return; const role = E2.warm < 6 ? "gang" : E2.warm < 9 ? "swat" : "vip"; try { E2.pool[role].push(e2MakeMesh(role)); } catch (e) { } E2.warm++; }
+setInterval(() => { try { if (G.state !== "play" || E2.warm < 3) e2Warm(); } catch (e) { } }, 700);
+
+/* hedef seçimi + hasar: görev karakterleri de vurulabilir */
+{ const _ft2 = fightTargets; fightTargets = function () { const a = _ft2.apply(this, arguments); if (!E2.act.length) return a; const add = E2.act.filter(p => !p.dead && p.role !== "vip" && !p.hidden); return add.length ? a.concat(add) : a; }; }
+{ const _hp2 = hitPerson; hitPerson = function (p, by, dmg) { if (p && p.e2) { e2Damage(p, dmg || 1, by); return; } return _hp2.apply(this, arguments); }; }
+{ const _wh2 = w99HitPerson; w99HitPerson = function (p, dmg, from) { if (p && p.e2) { e2Damage(p, dmg, from); return; } return _wh2.apply(this, arguments); }; }
+function e2Damage(p, dmg, by) { if (!p || p.dead) return; p.hp -= dmg; p.hitT = 1; p.aggro = true; p.cd = Math.min(p.cd, 0.6);
+  const px = p.x + (p.ox || 0), pz = p.z + (p.oz || 0), bx = by ? by.x : px - 1, bz = by ? by.z : pz, dx = px - bx, dz = pz - bz, L = Math.hypot(dx, dz) || 1;
+  try { puff(px, 1.25, pz, 0.26, 0x8a1010); sfxPunch(0.7); } catch (e) { }
+  if (p.hp <= 0) { p.dead = true; p.aimT = 0; try { knockDown(p, dx / L * 5, dz / L * 5, { vy: 2.2, down: 1e9, face: gr() < 0.4 }); } catch (e) { } p.ko = true; p.deadT = G.t; p.say = gpick(["Ahh...", "Vuruldum...", "Uff..."]); p.sayT = 1.0;
+    if (p.role === "gang") { try { spawnDrop(px + dx / L * 0.7, pz + dz / L * 0.7, Math.round(GR(40, 160))); } catch (e) { } const M = E2.mis; if (M && M.gang) hint("💀 Çeteci etkisiz · " + M.gang.filter(q => q.dead).length + "/" + M.gang.length, 1.2); }
+    else if (p.role === "swat") { hint("🛡️ Özel Harekât memuru yere düştü", 1.2); if (G.t - E2.swWT > 6) { E2.swWT = G.t; addWanted(1, "ÖZEL HAREKATA SALDIRI!"); } }
+    else if (p.role === "vip" && E2.mis && E2.mis.k === "vip") e2Fail("VIP vuruldu!");
+    return; }
+  if (p.role === "gang") { if (copsNear(px, pz, 100) && G.t - E2.gWT > 8) { E2.gWT = G.t; addWanted(1, "POLİS GÖRDÜ: ÇATIŞMA!"); } }
+  else if (p.role === "swat") { if (G.t - E2.swWT > 8) { E2.swWT = G.t; addWanted(1, "ÖZEL HAREKATA ATEŞ!"); } }
+  p.ox = (p.ox || 0) + dx / L * 0.25; p.oz = (p.oz || 0) + dz / L * 0.25; if (gr() < 0.4) { p.say = gpick(p.role === "swat" ? ["Vurulduk! Siper!", "Ateşe karşılık ver!", "Merkez, destek!"] : ["Vur onu!", "Öldürün şunu!", "Burası bizim mahalle!", "Ahh!"]); p.sayT = 1.3; } }
+
+/* ---------------- karakter yapay zekâsı ---------------- */
+function e2Walkable(x, z) { return !pointInBuilding(x, z) && walkAt(x, z); }
+function e2Step(p, tx, tz, sp, dt) { const dx = tx - p.x, dz = tz - p.z, d = Math.hypot(dx, dz); if (d < 0.15) return d; const st = Math.min(d, sp * dt); let nx = p.x + dx / d * st, nz = p.z + dz / d * st;
+  if (!e2Walkable(nx, nz)) { const ax = p.x + (dz / d) * st, az = p.z - (dx / d) * st, bx = p.x - (dz / d) * st, bz = p.z + (dx / d) * st; if (e2Walkable(ax, az)) { nx = ax; nz = az; } else if (e2Walkable(bx, bz)) { nx = bx; nz = bz; } else { nx = p.x; nz = p.z; } }
+  p.x = nx; p.z = nz; p.a = Math.atan2(dz, dx); p.walk += dt * (sp > 3 ? 13 : 8); p.run = sp > 3; return d; }
+function e2Shoot(p, me, d) { const gk = p.gk || "pistol";
+  if (gk === "rifle") { if (p.burst > 0) { p.burst--; p.cd = 0.12; } else { p.burst = p.role === "swat" ? 3 : 2; p.cd = p.role === "swat" ? GR(0.8, 1.4) : GR(1.2, 2.2); } }
+  else p.cd = gk === "shotgun" ? GR(1.6, 2.4) : (p.role === "swat" ? GR(0.7, 1.2) : GR(1.1, 2.0));
+  const tx0 = me.x, tz0 = me.z, ux = (tx0 - p.x) / (d || 1), uz = (tz0 - p.z) / (d || 1); p.a = Math.atan2(uz, ux); p.aimT = G.t + 0.9;
+  const fx = Math.cos(p.a), fz = Math.sin(p.a), rx = -fz, rz = fx, gy = heightAt(p.x, p.z), sx = p.x + fx * 0.62 + rx * 0.2, sy = gy + 1.36 * (p.m.g.userData.h || 1), sz = p.z + fz * 0.62 + rz * 0.2, my = heightAt(tx0, tz0) + (G.pv ? 1.0 : 1.2);
+  const mv = e2Spd(me); let ch = (p.role === "swat" ? 0.46 : 0.38) - d / 95 - (mv > 6 ? 0.15 : mv > 2.5 ? 0.07 : 0) - (G.pv ? 0.08 : 0); if (gk === "shotgun") ch += d < 10 ? 0.2 : -0.12; ch = clamp(ch, 0.07, 0.55);
+  const hit = gr() < ch, tx = hit ? tx0 : tx0 + GR(-1.8, 1.8), tz = hit ? tz0 : tz0 + GR(-1.8, 1.8), ty = hit ? my : my + GR(-0.6, 0.8);
+  w99Tracer(sx, sy, sz, tx, ty, tz, p.role === "swat" ? 0xffc890 : 0xffa060, 0.07); w99Flash(sx, sy, sz, gk === "shotgun" ? 1.0 : 0.7); w99Snd(gk === "shotgun" ? "shotgun" : gk === "rifle" ? "rifle" : "cop", clamp(1.1 - d / 60, 0.2, 0.85)); try { sparks(tx, ty, tz, 3, 0, 0); } catch (e) { }
+  if (hit) { if (G.pv) { try { damageCar(G.pv, GR(2, 4)); G.pv.gunT = G.t; } catch (e) { } w99Hurt(GR(1.5, 3), ux, uz); } else w99Hurt(p.role === "swat" ? GR(5, 8) : GR(3, 6), ux, uz); } }
+function e2Brain(p, dt, me) {
+  if (p.role === "vip") return; if (!me || G.resp || G.bust || p.leaving && e2Leave(p, dt, me)) return;
+  const dx = me.x - p.x, dz = me.z - p.z, d = Math.hypot(dx, dz) || 1;
+  if (!p.aggro) { if (d < 40 || (G.pv && d < 55)) { p.aggro = true; if (p.role === "gang") { p.say = gpick(["Kim lan bu?!", "Bizim bölgemize girdin!", "Haklayın onu!", "Silahlar!"]); p.sayT = 1.8; } }
+    else { p.t -= dt; if (p.t <= 0) { p.t = GR(1.5, 4); p.goal = [p.hx + GR(-4, 4), p.hz + GR(-4, 4)]; } if (p.goal) { if (e2Step(p, p.goal[0], p.goal[1], 1.1, dt) < 0.3) p.goal = null; } return; } }
+  const los = d < 62 && w99Los(p.x, p.z, me.x, me.z), want = p.role === "swat" ? 12 : 13;
+  if (d > want + 5 || !los) e2Step(p, me.x, me.z, p.role === "swat" ? 5.3 : 4.5, dt);
+  else if (d < 5.5) e2Step(p, p.x - dx / d * 3, p.z - dz / d * 3, 2.6, dt);
+  else { p.strT = (p.strT || 0) - dt; if (p.strT <= 0) { p.strT = GR(0.8, 2.2); p.str = gr() < 0.3 ? 0 : (gr() < 0.5 ? 1 : -1); } if (p.str) e2Step(p, p.x - dz / d * p.str * 2, p.z + dx / d * p.str * 2, 2.0, dt); }
+  if (los && d < 46) { p.a = Math.atan2(dz, dx); p.aimT = Math.max(p.aimT, G.t + 0.3); }
+  p.cd -= dt; if (los && d < (p.gk === "shotgun" ? 22 : 42) && p.cd <= 0 && !(G.walker && (G.walker.state === "down" || G.walker.ko))) e2Shoot(p, me, d);
+  if (p.sayT <= 0 && gr() < dt * 0.12) { p.say = gpick(p.role === "swat" ? ["POLİS! SİLAHINI BIRAK!", "Kuşatıldın!", "Teslim ol!", "Sağdan dolanın!"] : ["Kaçamazsın!", "Vurun!", "Ne bakıyorsun?!"]); p.sayT = 1.4; } }
+function e2Leave(p, dt, me) { const dx = p.x - me.x, dz = p.z - me.z, d = Math.hypot(dx, dz) || 1; e2Step(p, p.x + dx / d * 4, p.z + dz / d * 4, 4.5, dt); if (d > 70 || (G.t - (p.leaveT || G.t) > 4 && !inView(p.x, p.z, 4))) e2Free(p); return true; }
+/* araç çarpması: görev karakterleri de ezilir */
+function e2CarHit(p) { for (const v of G.veh) { if (Math.abs(v.x - p.x) > 7 || Math.abs(v.z - p.z) > 7) continue; const sp = e2Spd(v); for (const c of circles(v)) { const dx = p.x - c[0], dz = p.z - c[1], dd = Math.hypot(dx, dz), mr = c[2] + 0.35; if (dd >= mr) continue;
+      if (sp > 5 && !p.dead) { const k = sp > 12 ? 99 : sp > 8 ? 4 : 2; e2Damage(p, k, { x: c[0], z: c[1] }); if (!p.dead) { try { knockDown(p, v.vx * 0.7 + dx / (dd || 1) * 2, v.vz * 0.7 + dz / (dd || 1) * 2, { down: GR(1.2, 2) }); } catch (e) { } } else { p.kvx = v.vx * 0.7; p.kvz = v.vz * 0.7; p.vy = 4; } try { sfxBump(0.5); } catch (e) { } if (v === G.pv && p.role === "gang" && copsNear(p.x, p.z, 90) && G.t - E2.gWT > 8) { E2.gWT = G.t; addWanted(1, "POLİS GÖRDÜ: EZDİN!"); } return; }
+      if (p.state === "e2" && dd > 0.01) { p.x += dx / dd * (mr - dd); p.z += dz / dd * (mr - dd); } } } }
+function e2ActTick(dt) { const me = e2Me(), cam = camera.position;
+  for (let i = E2.act.length - 1; i >= 0; i--) { const p = E2.act[i]; if (!p || !p.m) continue; const g = p.m.g;
+    if (p.state === "fall" || p.state === "down" || p.state === "getup") { downUpdate(p, dt); if (p.dead && p.state === "getup") { p.state = "down"; p.t = 1e9; p.getK = 0; p.fallA = 1; }
+      if (!p.dead && p.state !== "fall" && p.state !== "down" && p.state !== "getup") { p.state = "e2"; p.x += p.ox || 0; p.z += p.oz || 0; p.ox = p.oz = 0; } }
+    else if (!p.hidden) { if (p.ox || p.oz) { const nx = p.x + p.ox, nz = p.z + p.oz; if (e2Walkable(nx, nz)) { p.x = nx; p.z = nz; } p.ox = p.oz = 0; } if (p.sayT > 0) p.sayT -= dt; if (p.hitT > 0) p.hitT -= dt * 3; try { e2Brain(p, dt, me); } catch (e) { if (!E2.err++) console.warn("e2 brain", e); } if (!p.dead && !p.hidden) e2CarHit(p); }
+    if (p.dead && G.t - (p.deadT || 0) > 45 && !inView(p.x, p.z, 4)) { e2Free(p); continue; }
+    const x = p.x + (p.ox || 0), z = p.z + (p.oz || 0), far = Math.abs(x - cam.x) > 105 || Math.abs(z - cam.z) > 105; g.visible = !far && !p.hidden && !G.indoor && G.state !== "menu";
+    if (g.visible) { g.position.set(x, heightAt(x, z) + FOOT43 + (p.jy || 0), z); g.rotation.y = -p.a + Math.PI / 2; poseChar(g, p);
+      if (p.aimT > G.t && !p.dead && p.state === "e2") { const n = g.userData.rig; n.uaR.rotation.set(-1.5, 0, -0.06); n.faR.rotation.x = -0.08; if (p.gk === "rifle" || p.gk === "shotgun") { n.uaL.rotation.set(-1.28, 0, 0.42); n.faL.rotation.x = -0.62; } } } } }
+/* patlayan araç ve el bombası görev karakterlerine de vurur; vurulan araç kademeli yanıp patlar */
+{ const _ex2 = explodeCar; explodeCar = function (v) { const x = v.x, z = v.z; for (const o of G.veh) if (o !== v && !o.wreck && Math.abs(o.x - x) < 9 && Math.abs(o.z - z) < 9) o.gunT = G.t; const r = _ex2.apply(this, arguments);
+  try { for (const p of E2.act.slice()) { if (p.dead || p.hidden) continue; const d = dist(p.x, p.z, x, z); if (d < 9) { e2Damage(p, d < 5 ? 99 : 3, { x, z }); if (!p.dead) try { knockDown(p, (p.x - x) / (d || 1) * (14 - d), (p.z - z) / (d || 1) * (14 - d), { vy: 5 - d * 0.3, down: 2.5 }); } catch (e) { } } } } catch (e) { }
+  try { const w = G.walker; if (w && (G.php === undefined ? 100 : G.php) <= 5.01 && !G.resp) w99Faint(0, 0); } catch (e) { } return r; }; }
+{ const _wn2 = wreckNPC; wreckNPC = function (v) { const r = _wn2.apply(this, arguments); try { if (v && !v.burnt && G.t - (v.gunT || -99) < 4) { v.stall = true; v.burn = 0; v.e2fire = true; } } catch (e) { } return r; }; }
+/* kademeli patlama: %0'a inen araç hemen patlamaz → alev alır (duman → alev), 3,5–5 sn sonra patlar.
+   Çok sert kafa kafaya çarpma ve el bombası doğrudan isabeti yine anında patlatır. */
+{ const _dc2 = damageCar; damageCar = function (v, amt) { if (!v || v.burnt || G.state !== "play" || amt <= 0) return _dc2.apply(this, arguments); if (v.fuse2) return;
+    const raw = typeof DM99 !== "undefined" && DM99.raw, a = raw ? amt : amt > 45 ? 999 : amt >= 4 ? clamp(15 + (amt - 4) * 1.5, 15, 45) : amt, before = carHP(v);
+    if (a < 999 && before > 1.5 && before - a <= 0) { const r0 = typeof DM99 !== "undefined" ? DM99.raw : false; try { if (typeof DM99 !== "undefined") DM99.raw = true; _dc2.call(this, v, before - 1); } finally { if (typeof DM99 !== "undefined") DM99.raw = r0; }
+      if (!v.burnt && carHP(v) > 0) { v.hp = Math.min(carHP(v), 1); v.fuse2 = G.t + (v === G.pv ? 5 : 3.5); v.dmgT = G.t; if (v === G.pv) { popText("🔥 ARAÇ ALEV ALDI!", "#ff5a2a", { sub: (IS_TOUCH ? "Hemen İN/BİN'e bas" : "Hemen F ile in") + " · 5 sn sonra patlayacak!", size: 32, life: 2.6 }); buzz(200); } } return; }
+    return _dc2.apply(this, arguments); }; }
+function e2Fuse() { for (const v of G.veh) { if (!v.fuse2) continue; if (v.burnt) { v.fuse2 = 0; continue; } const left = v.fuse2 - G.t;
+    const fk = Math.floor(left * 2); if (fk !== v.fk2 && dist(v.x, v.z, camera.position.x, camera.position.z) < 60) { v.fk2 = fk; try { sfxCrackle99(1); sfxBump(0.25); } catch (e) { } if (v === G.pv && left > 0.4) hint("🔥 PATLAYACAK! " + Math.ceil(left) + " · " + (IS_TOUCH ? "İN!" : "F ile in!"), 0.5); }
+    try { if (v.smF2 === undefined || G.t > v.smF2) { v.smF2 = G.t + 0.12; puff(v.x + GR(-0.4, 0.4), (v.y || 0) + 1.8, v.z + GR(-0.4, 0.4), GR(1.2, 1.9), 0x1e1c1c); } } catch (e) { }
+    if (left <= 0) { v.fuse2 = 0; try { explodeCar(v); } catch (e) { } } } }
+{ const _hc2 = w99HitCar; w99HitCar = function (v, dmg) { if (v) v.gunT = G.t; return _hc2.apply(this, arguments); }; }
+/* çete çatışmasında silah sesi tek başına yıldız getirmez (yakında polis yoksa) */
+{ const _aw2 = addWanted; addWanted = function (n, msg) { try { const M = E2.mis, me = e2Me(); if (M && M.k === "gang" && M.phase === "fight" && me && dist(me.x, me.z, M.zone.x, M.zone.z) < 120 && (msg === "SİLAH SESİ İHBARI: POLİS GELİYOR!" || msg === "PATLAMA! POLİS GELİYOR!" || msg === "ARACA ATEŞ: POLİS GELİYOR!") && !copsNear(me.x, me.z, 110)) return; } catch (e) { } return _aw2.apply(this, arguments); }; }
+
+/* ---------------- işaretler (ışık sütunu + yer halkası) ---------------- */
+function e2MkInit() { if (E2.mk) return; const mk = E2.mk = {};
+  const pm = new THREE.MeshBasicMaterial({ color: 0xffd23a, transparent: true, opacity: 0.3, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false });
+  mk.pillar = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 90, 16, 1, true).translate(0, 45, 0), pm); mk.ring = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.16, 6, 40).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffd23a, transparent: true, opacity: 0.85, depthWrite: false, toneMapped: false }));
+  mk.zone = new THREE.Mesh(new THREE.RingGeometry(0.95, 1, 72).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xff2a2a, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
+  for (const o of [mk.pillar, mk.ring, mk.zone]) { o.visible = false; o.frustumCulled = false; o.userData.noCull = true; o.renderOrder = 4; scene.add(o); } }
+function e2MkTick() { e2MkInit(); const mk = E2.mk, M = E2.mis, T = M && M.tgt, on = !!T && G.state === "play" && !G.indoor;
+  mk.pillar.visible = mk.ring.visible = on && !M.noPillar; mk.zone.visible = !!(on && M.zone && M.k === "gang");
+  if (on) { const y = heightAt(T.x, T.z), col = T.col || 0xffd23a; mk.pillar.material.color.setHex(col); mk.ring.material.color.setHex(col); mk.pillar.position.set(T.x, y, T.z); mk.ring.position.set(T.x, y + 0.12 + Math.sin(G.t * 3) * 0.08, T.z); mk.ring.rotation.y = G.t * 0.8; mk.pillar.material.opacity = 0.2 + 0.08 * Math.sin(G.t * 4) + NIGHT * 0.1;
+    if (mk.zone.visible) { const Z = M.zone; mk.zone.position.set(Z.x, heightAt(Z.x, Z.z) + 0.15, Z.z); mk.zone.scale.setScalar(Z.r); } } }
+
+/* ---------------- GÖREVLER ---------------- */
+function e2Start(k) { if (!e2Ok()) { hint("📱 Görevler Serbest Gezinti ve Yaya Olarak Gez modlarında açılır", 2.2); return; } const me = e2Me(); if (!me) return;
+  if (E2.mis) e2End(false, true); const D = E2M[k]; let M = null;
+  if (k === "vip") { const P = e2RoadPt(me.x, me.z, 120, 300); if (!P) return e2NoPlace(); const p = e2Spawn("vip", P.x, P.z, { a: P.a + Math.PI / 2 }); if (!p) return e2NoPlace(); p.hail = true; p.state = "e2";
+    M = { k, phase: "goto", vip: p, tgt: { x: P.x, z: P.z, col: 0xffd23a, name: "VIP · " + P.name }, obj: "VIP'yi al: bir araca bin, yanında dur", lim: 240 }; }
+  else if (k === "car") { const P = e2RoadPt(me.x, me.z, 140, 320, true); if (!P) return e2NoPlace(); const v = makeVehicle("sport", P.x, P.z, P.a, "#e8b10a"); v.parked = true; v.keep = true; v.e2car = true; v.y = heightAt(P.x, P.z); G.veh.push(v);
+    M = { k, phase: "goto", v, tgt: { x: P.x, z: P.z, col: 0xffd23a, name: "Altın Spor Araba" }, obj: "Altın renkli spor arabayı bul ve bin", lim: 240 }; }
+  else if (k === "gang") { const P = e2RoadPt(me.x, me.z, 170, 340); if (!P) return e2NoPlace();
+    M = { k, phase: "goto", zone: { x: P.x, z: P.z, r: 24 }, tgt: { x: P.x, z: P.z, col: 0xff2a2a, name: P.name + " çete bölgesi" }, obj: "Çete bölgesine git (" + P.name + ")", lim: 360, gang: [] }; }
+  else if (k === "kurye") { const P = e2RoadPt(me.x, me.z, 60, 150); if (!P) return e2NoPlace(); const drops = []; let px = P.x, pz = P.z, tot = dist(me.x, me.z, P.x, P.z);
+    for (let i = 0; i < 3; i++) { const Q = e2RoadPt(px, pz, 150, 300); if (!Q) return e2NoPlace(); drops.push({ x: Q.x, z: Q.z, col: 0xff2a2a, name: (i + 1) + ". teslimat · " + Q.name }); tot += dist(px, pz, Q.x, Q.z); px = Q.x; pz = Q.z; }
+    M = { k, phase: "pickup", drops, di: 0, tgt: { x: P.x, z: P.z, col: 0xffd23a, name: "Kurye deposu · " + P.name }, obj: "Paketi depodan al", lim: Math.round(tot * 1.5 / (G.pv ? 12 : 7.5) + 35) }; }
+  if (!M) return; M.t = 0; M.started = G.t; E2.mis = M; e2Phone(false); NAV.tgtKey = ""; try { sfxChime(); } catch (e) { }
+  popText(D.ic + " " + D.n.toLocaleUpperCase("tr"), D.col, { sub: M.obj, size: 28, life: 2.6 }); e2HudNow(); }
+function e2NoPlace() { hint("Uygun bir yer bulunamadı, biraz ilerleyip tekrar dene", 2); }
+function e2Win(sub, pay) { const M = E2.mis; if (!M) return; const D = E2M[M.k], P = pay == null ? D.pay : pay; addMoney(P); const S = e2SV(); S.done[M.k] = (S.done[M.k] || 0) + 1; S.earned = (S.earned || 0) + P; persist(true);
+  popText("GÖREV TAMAMLANDI! +" + money(P), "#7affa0", { sub: sub || D.n, size: 34, life: 3.2 }); try { sfxCash(); sfxChime(); } catch (e) { } flash("rgba(80,255,140,.25)"); buzz(60); e2End(true); }
+function e2Fail(why) { const M = E2.mis; if (!M) return; popText("GÖREV BAŞARISIZ", "#ff3a3a", { sub: why || E2M[M.k].n, size: 32, life: 2.8 }); try { sfxFail(); } catch (e) { } e2End(false); }
+function e2End(ok, quiet) { const M = E2.mis; if (!M) return; E2.mis = null; NAV.tgtKey = "";
+  if (M.vip) { const p = M.vip; if (p.hidden || !inView(p.x, p.z, 4)) e2Free(p); else { p.leaving = true; p.leaveT = G.t; p.hail = false; e2Free(p); } }
+  if (M.v) { M.v.keep = false; M.v.e2car = false; }
+  if (M.gang) for (const p of M.gang) if (!p.dead) { p.leaving = true; p.leaveT = G.t; }
+  e2HudNow(); }
+function e2Tgt(x, z, col, name) { const M = E2.mis; M.tgt = { x, z, col, name }; NAV.tgtKey = ""; }
+function e2MisTick(dt) { const M = E2.mis; if (!M) return; if (!e2Ok()) { if (G.state === "menu" || G.mode !== "cruise") e2End(false, true); return; }
+  if (G.resp) { e2Fail(G.resp.kind === "karakol" ? "Polise yakalandın" : "Bayıldın"); return; }
+  M.t += dt; const me = e2Me(); if (!me) return; const left = M.lim - M.t; if (left <= 0) { e2Fail("Süre doldu"); return; }
+  if (M.k === "vip") { const p = M.vip;
+    if (M.phase === "goto") { const v = G.pv, d = v ? dist(v.x, v.z, p.x, p.z) : dist(me.x, me.z, p.x, p.z);
+      if (p.sayT <= 0 && d < 35 && gr() < dt * 0.5) { p.say = gpick(["Buradayım!", "Çabuk, peşimdeler!", "Hey! Bu taraf!"]); p.sayT = 1.6; }
+      if (!v) { if (d < 10 && G.t - (M.hT || -9) > 3) { M.hT = G.t; hint("🕴️ VIP: 'Yürüyerek olmaz! Bir araç bul, yanıma yanaş.'", 2.4); } }
+      else if (d < 9 && e2Spd(v) < 3) { p.hail = false; const sd = e2Step(p, v.x, v.z, 2.6, dt); if (sd < 2.4) { p.hidden = true; p.m.g.visible = false; M.car = v; M.phase = "escape"; M.t = 0; M.lim = 300; try { sfxDoor(); } catch (e) { }
+          const Q = e2RoadPt(v.x, v.z, 550, 950) || e2RoadPt(v.x, v.z, 350, 700); if (!Q) { e2Fail("Güvenli ev bulunamadı"); return; } e2Tgt(Q.x, Q.z, 0xff2a2a, "Güvenli Ev · " + Q.name); M.obj = "VIP'yi güvenli eve götür, polisten kaç!";
+          popText("VIP ARABADA!", "#ffd23a", { sub: "Güvenli eve git · polis pusu kurdu!", size: 30, life: 2.4 }); if (G.wanted < 3) addWanted(3 - G.wanted, "VIP'NİN PEŞİNDELER!"); E2.rbT = -99; } }
+      else if (d < 30 && G.t - (M.hT || -9) > 4) { M.hT = G.t; hint("Yavaşla ve VIP'nin yanında dur", 1.5); } }
+    else { const v = M.car; if (!v || v.burnt || v.wreck || v.stall || G.veh.indexOf(v) < 0) { e2Fail("VIP'nin aracı pert oldu!"); return; }
+      if (G.pv !== v) { M.out = (M.out || 0) + dt; if (G.t - (M.hT || -9) > 3) { M.hT = G.t; hint("🕴️ VIP arabada bekliyor! Geri dön (" + Math.ceil(20 - M.out) + " sn)", 1.5); } if (M.out > 20) { e2Fail("VIP'yi yalnız bıraktın"); return; } M.tgt2 = { x: v.x, z: v.z }; }
+      else { M.out = 0; if (dist(v.x, v.z, M.tgt.x, M.tgt.z) < 12 && e2Spd(v) < 4) { G.wanted = 0; G.wantedT = 0; try { retirePolice(); } catch (e) { } e2Win("VIP güvende · polis izini kaybetti"); return; } } } }
+  else if (M.k === "car") { const v = M.v; if (!v || G.veh.indexOf(v) < 0 || v.burnt || v.wreck || v.stall || v.fuse2) { e2Fail("Araç alev aldı / pert oldu!"); return; }
+    if (M.phase === "goto") { M.tgt.x = v.x; M.tgt.z = v.z; if (G.pv === v) { M.phase = "drive"; M.t = 0; M.lim = 260; const opts = DOCK_DEF.map(D => { const q = nearestEdgePt(D.x, D.z); return q ? { x: q.x, z: q.z, name: "Liman · " + D.name.replace(" İskelesi", "") } : null; }).filter(q => q && dist(q.x, q.z, v.x, v.z) > 380).sort(() => Math.random() - 0.5);
+        const Q = opts[0] || e2RoadPt(v.x, v.z, 450, 900); if (!Q) { e2Fail("Teslim noktası bulunamadı"); return; } e2Tgt(Q.x, Q.z, 0xff2a2a, Q.name); M.obj = "Arabayı hasarsız teslim et: " + Q.name; popText("ALTIN SPOR ARABA SENDE!", "#ffb000", { sub: "Hasar ödülü düşürür · " + Q.name, size: 28, life: 2.4 }); } }
+    else { if (G.pv !== v) { M.out = (M.out || 0) + dt; if (G.t - (M.hT || -9) > 4) { M.hT = G.t; hint("🏎️ Arabaya geri dön!", 1.4); } } else { M.out = 0; if (dist(v.x, v.z, M.tgt.x, M.tgt.z) < 12 && e2Spd(v) < 4) { const hp = carHP(v), pay = Math.round(E2M.car.pay * clamp(hp / 100, 0.3, 1) / 100) * 100; v.parked = true; v.vx = v.vz = 0; e2Win(hp > 97 ? "Kusursuz teslimat!" : "Araç hasarı %" + Math.round(100 - hp) + " · ödül azaldı", pay); return; } } } }
+  else if (M.k === "gang") { const Z = M.zone, d = dist(me.x, me.z, Z.x, Z.z);
+    if (M.phase === "goto") { if (d < 80) { M.phase = "fight"; M.noNav = true; M.obj = "Çetecileri etkisiz hale getir"; for (let i = 0; i < 6; i++) { let x = Z.x, z = Z.z; for (let k = 0; k < 20; k++) { const a = gr() * TAU, r = GR(3, 12), qx = Z.x + Math.cos(a) * r, qz = Z.z + Math.sin(a) * r; if (e2Walkable(qx, qz) && isLand(qx, qz)) { x = qx; z = qz; break; } } const p = e2Spawn("gang", x, z, { a: gr() * TAU }); if (p) M.gang.push(p); }
+        if (!M.gang.length) { e2Fail("Çete dağıldı"); return; } popText("💀 ÇETE BÖLGESİ!", "#ff3a3a", { sub: M.gang.length + " silahlı çeteci · siper al!", size: 30, life: 2.4 }); } }
+    else { const alive = M.gang.filter(p => !p.dead).length; M.tgt.name = "Çeteciler: " + (M.gang.length - alive) + "/" + M.gang.length; if (!alive) { e2Win("Bölge temizlendi"); return; } if (d > 420) { e2Fail("Bölgeden uzaklaştın"); return; } } }
+  else if (M.k === "kurye") { const v = G.pv, sp = e2Spd(v || me), T = M.tgt, d = dist(me.x, me.z, T.x, T.z);
+    if (M.phase === "pickup") { if (d < 7 && sp < 10) { M.phase = "drop"; M.di = 0; const Q = M.drops[0]; e2Tgt(Q.x, Q.z, Q.col, Q.name); M.obj = "Paketleri bırak (0/3)"; popText("📦 PAKET ALINDI", "#3ad0ff", { sub: "3 noktaya süre bitmeden bırak", size: 28, life: 2 }); try { sfxChime(); } catch (e) { } } }
+    else if (d < 8 && sp < 9) { M.di++; try { sfxCash(); } catch (e) { } if (M.di >= 3) { e2Win("Tüm paketler zamanında teslim"); return; } const Q = M.drops[M.di]; e2Tgt(Q.x, Q.z, Q.col, Q.name); M.obj = "Paketleri bırak (" + M.di + "/3)"; popText("📦 TESLİM " + M.di + "/3", "#3ad0ff", { sub: "Sıradaki: " + Q.name, size: 26, life: 1.6 }); M.lim += 12; }
+    else if (d < 22 && sp >= 9 && G.t - (M.hT || -9) > 2) { M.hT = G.t; hint("Yavaşla, paketi bırak!", 0.8); } } }
+{ const _nt2 = navTarget; navTarget = function () { const r = _nt2.apply(this, arguments); if (r) return r; const M = E2.mis; if (M && M.tgt && !M.noNav && G.mode === "cruise") return M.k === "vip" && M.phase === "escape" && G.pv !== M.car && M.car ? { x: M.car.x, z: M.car.z } : M.tgt; return null; }; }
+
+/* ---------------- POLİS KADEMELERİ ---------------- */
+/* 3–4★: yol barikatı (2 polis aracı + bariyerler + Özel Harekât) */
+function e2BarInit() { if (E2.bars) return; E2.bars = []; const c = mkCanvas(128, 32), x = c.getContext("2d"); for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? "#f4f4f4" : "#e0201c"; x.beginPath(); x.moveTo(i * 16 - 8, 32); x.lineTo(i * 16 + 8, 0); x.lineTo(i * 16 + 24, 0); x.lineTo(i * 16 + 8, 32); x.fill(); } const tex = canvasTex(c);
+  const bm = stdMat({ map: tex, roughness: 0.6 }), lm = stdMat({ color: 0x2a2a2e, roughness: 0.7 });
+  for (let i = 0; i < 4; i++) { const g = new THREE.Group(), b = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.32, 0.08), bm); b.position.y = 0.95; g.add(b); for (const s of [-1, 1]) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.0, 0.5), lm); l.position.set(s * 1.0, 0.5, 0); g.add(l); }
+    const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffa020, toneMapped: false })); lamp.position.set(0.9, 1.18, 0); g.add(lamp); g.userData.lamp = lamp; g.visible = false; g.userData.noCull = true; scene.add(g); E2.bars.push(g); } }
+function e2Roadblock(me) { const W = G.wanted; if (E2.rb) { const R = E2.rb, age = G.t - R.t0, dd = dist(R.x, R.z, me.x, me.z); for (const g of E2.bars) if (g.visible) g.userData.lamp.material.color.setHex((G.t * 3 + (g.userData.ph || 0)) % 1 < 0.5 ? 0xffa020 : 0x402000);
+    if (W < 3 || age > 70 || (dd > 240 && !inView(R.x, R.z, 10))) e2RbClear(); return; }
+  if (W < 3 || G.t - E2.rbT < 24 || G.mode === "race" || G.mode === "blitz") return; E2.rbT = G.t; e2BarInit();
+  const sp = e2Spd(me), ang = sp > 3 ? Math.atan2(me.vz, me.vx) : (G.pv ? G.pv.a : G.cam.a), fx = Math.cos(ang), fz = Math.sin(ang);
+  for (const ahead of [95, 120, 75, 140]) { const px = me.x + fx * ahead, pz = me.z + fz * ahead, ne = nearestEdge(px, pz, 45); if (!ne) continue; const e = ne.e; if (e.dead || e.bridge || e.type === "kopru") continue;
+    const t = clamp(ne.t, (e.a.r + 9) / e.len, 1 - (e.b.r + 9) / e.len); if (!(t > 0 && t < 1)) continue; const cx = e.a.x + e.dx * e.len * t, cz = e.a.z + e.dz * e.len * t; if (dist(cx, cz, me.x, me.z) < 55) continue;
+    const nx = -e.dz, nz = e.dx, side = Math.sign((me.x - cx) * e.dx + (me.z - cz) * e.dz) || 1, R = { t0: G.t, x: cx, z: cz, cars: [], bars: [] };
+    for (const s of [-1, 1]) { const x = cx + nx * s * e.hw * 0.42, z = cz + nz * s * e.hw * 0.42; const v = makeVehicle("police", x, z, Math.atan2(nz, nx) + s * 0.35); v.parked = true; v.keep = true; v.siren = true; v.e2rb = true; v.y = heightAt(x, z); G.veh.push(v); R.cars.push(v); }
+    E2.bars.forEach((g, i) => { if (i > 3) return; const s = i < 2 ? (i ? 1 : -1) : 0, off = i < 2 ? e.hw + 0.6 : (i === 2 ? -1 : 1) * e.hw * 0.42, back = i < 2 ? 0 : -side * 3.2, x = cx + nx * (i < 2 ? s * off : off) - e.dx * back, z = cz + nz * (i < 2 ? s * off : off) - e.dz * back;
+      g.position.set(x, heightAt(x, z), z); g.rotation.y = -Math.atan2(nz, nx) + Math.PI / 2; g.userData.ph = i * 0.25; g.visible = true; R.bars.push(g); });
+    for (const s of [-1, 1]) { const x = cx - e.dx * side * 3.5 + nx * s * 2.2, z = cz - e.dz * side * 3.5 + nz * s * 2.2; if (e2Walkable(x, z)) { const p = e2Spawn("swat", x, z, { a: Math.atan2(me.z - z, me.x - x), rb: true }); if (p) { p.hold = 14; } } }
+    E2.rb = R; popText("🚧 YOL BARİKATI!", "#3a78ff", { sub: "Önündeki yol kesildi · başka yoldan kaç!", size: 28, life: 2.2 }); try { sfxBusted(); } catch (e) { } return; } }
+function e2RbClear() { const R = E2.rb; if (!R) return; for (const v of R.cars) { if (v === G.pv || v === G.own) { v.keep = false; continue; } const i = G.veh.indexOf(v); if (i >= 0) { removeVehicle(v); G.veh.splice(i, 1); } } for (const g of R.bars) g.visible = false; E2.rb = null; }
+/* Özel Harekât timleri (3+★) */
+function e2Swat(dt, me) { const W = G.wanted; const sw = E2.act.filter(p => p.role === "swat" && !p.dead && !p.leaving);
+  if (W < 3 || G.mode === "race" || G.mode === "blitz" || SV.noPolice) { for (const p of sw) { p.leaving = true; p.leaveT = G.t; } for (const v of E2.vans.slice()) e2VanGone(v, true); return; }
+  for (const p of sw) if (dist(p.x, p.z, me.x, me.z) > 170) e2Free(p);
+  E2.swT -= dt; const target = W >= 5 ? 5 : W >= 4 ? 4 : 2; if (sw.length >= target || E2.swT > 0) { for (const v of E2.vans.slice()) e2VanGone(v, false); return; } E2.swT = W >= 4 ? 10 : 15;
+  let P = null; for (let k = 0; k < 6 && !P; k++) { const Q = e2RoadPt(me.x, me.z, 45, 80); if (Q && !inView(Q.x, Q.z, 0)) P = Q; else if (Q && k === 5) P = Q; } if (!P) return;
+  if (E2.vans.length < 2) { const lx = P.rx + P.nx * P.e.hw * 0.45, lz = P.rz + P.nz * P.e.hw * 0.45, v = makeVehicle("kamyonet", lx, lz, P.a, "#16181d"); v.parked = true; v.keep = true; v.e2van = true; v.y = heightAt(lx, lz); v.siren = false; G.veh.push(v); E2.vans.push(v); }
+  for (let i = 0; i < 2; i++) { const x = P.x + Math.cos(P.a) * (i ? 1.6 : -1.6), z = P.z + Math.sin(P.a) * (i ? 1.6 : -1.6); e2Spawn("swat", e2Walkable(x, z) ? x : P.x, e2Walkable(x, z) ? z : P.z, { a: Math.atan2(me.z - z, me.x - x) }); }
+  if (!E2.swSeen || G.t - E2.swSeen > 60) { E2.swSeen = G.t; popText("ÖZEL HAREKAT TİMİ!", "#3a78ff", { sub: "Zırhlı ve silahlı · siper al ya da kaç!", size: 28, life: 2.2 }); } }
+function e2VanGone(v, force) { const me = e2Me(); if (v === G.pv || v === G.own) { E2.vans.splice(E2.vans.indexOf(v), 1); v.keep = false; return; } const far = !me || dist(v.x, v.z, me.x, me.z) > 200; if ((force || far) && !inView(v.x, v.z, 8)) { const i = G.veh.indexOf(v); if (i >= 0) { removeVehicle(v); G.veh.splice(i, 1); } E2.vans.splice(E2.vans.indexOf(v), 1); } }
+/* 5★: spot ışıklı POLİS HELİKOPTERİ (gerçek ışık yok: ışık konisi + yerde parlak daire) */
+function e2HeliBuild() { const g = new THREE.Group(), M = (c, r, m) => stdMat({ color: c, roughness: r == null ? 0.4 : r, metalness: m == null ? 0.3 : m }), blue = stdMat({ color: 0x23488f, roughness: 0.35, metalness: 0.3, emissive: 0x0c1a3a, emissiveIntensity: 1 }), white = stdMat({ color: 0xf0f2f6, roughness: 0.4, emissive: 0x303238, emissiveIntensity: 1 }), dark = M(0x1a1c22), gl = new THREE.MeshStandardMaterial({ color: 0x223040, transparent: true, opacity: 0.6, roughness: 0.1, metalness: 0.5 });
+  const body = new THREE.Mesh(new THREE.SphereGeometry(1.3, 16, 12), blue); body.scale.set(1.9, 1.0, 1.0); g.add(body); const band = new THREE.Mesh(new THREE.CylinderGeometry(1.02, 1.02, 0.36, 16, 1, true).rotateZ(Math.PI / 2), white); band.scale.set(1, 1, 1); band.position.set(-0.2, -0.05, 0); g.add(band);
+  const cab = new THREE.Mesh(new THREE.SphereGeometry(0.95, 14, 10, 0, TAU, 0, Math.PI * 0.55), gl); cab.rotation.z = -Math.PI / 2.4; cab.position.set(1.35, 0.15, 0); g.add(cab);
+  const boom = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.38, 4.4, 10).rotateZ(Math.PI / 2), blue); boom.position.set(-3.9, 0.35, 0); g.add(boom); const fin = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.3, 0.1), blue); fin.position.set(-5.9, 0.95, 0); fin.rotation.z = -0.3; g.add(fin);
+  const hs = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.08, 1.6), blue); hs.position.set(-5.5, 0.4, 0); g.add(hs);
+  for (const s of [-1, 1]) { const sk = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 3.6, 6).rotateZ(Math.PI / 2), dark); sk.position.set(0.1, -1.45, s * 0.95); g.add(sk); for (const k of [-0.8, 0.9]) { const st = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.6, 0.08), dark); st.position.set(k, -1.15, s * 0.8); st.rotation.x = s * 0.35; g.add(st); } }
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 0.5, 8), dark); mast.position.set(0, 1.35, 0); g.add(mast);
+  const rotor = new THREE.Group(); for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.05, 0.32), dark); b.position.x = 3.2; const piv = new THREE.Object3D(); piv.rotation.y = i * Math.PI / 2; piv.add(b); rotor.add(piv); } rotor.position.set(0, 1.62, 0); g.add(rotor);
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(6.4, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x222428, transparent: true, opacity: 0.14, depthWrite: false })); disc.position.y = 1.62; g.add(disc);
+  const tr = new THREE.Group(); for (let i = 0; i < 2; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.14, 0.04), dark); b.rotation.z = i * Math.PI / 2; tr.add(b); } tr.position.set(-6.0, 0.95, 0.12); g.add(tr);
+  { const c = mkCanvas(256, 64), x = c.getContext("2d"); x.fillStyle = "rgba(0,0,0,0)"; x.clearRect(0, 0, 256, 64); x.fillStyle = "#ffffff"; x.font = "900 46px system-ui"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("POLİS", 128, 34); const tm = new THREE.MeshBasicMaterial({ map: canvasTex(c), transparent: true, depthWrite: false });
+    for (const s of [-1, 1]) { const t = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 0.45), tm); t.position.set(-0.3, 0.38, s * 1.02); if (s < 0) t.rotation.y = Math.PI; g.add(t); } }
+  const blink = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff2020, toneMapped: false })); blink.position.set(-6.1, 1.65, 0); g.add(blink); const blink2 = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 6), new THREE.MeshBasicMaterial({ color: 0x2a6aff, toneMapped: false })); blink2.position.set(0.4, -0.95, 0); g.add(blink2);
+  /* ışık konisi (tepe noktası helikopterde, uca doğru solar) */ const gc = mkCanvas(4, 64), gx = gc.getContext("2d"), gg = gx.createLinearGradient(0, 0, 0, 64); gg.addColorStop(0, "rgba(255,248,220,1)"); gg.addColorStop(0.55, "rgba(255,244,210,.45)"); gg.addColorStop(1, "rgba(255,240,200,.12)"); gx.fillStyle = gg; gx.fillRect(0, 0, 4, 64);
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(1, 1, 20, 1, true).translate(0, -0.5, 0).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: canvasTex(gc), color: 0xfff6d0, transparent: true, opacity: 0.16, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false }));
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), new THREE.MeshBasicMaterial({ color: 0xfffbe8, toneMapped: false })); lamp.position.set(1.3, -0.95, 0); g.add(lamp);
+  const piv = new THREE.Object3D(); piv.add(cone); const spot = new THREE.Mesh(new THREE.CircleGeometry(1, 28).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xfff2c0, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+  for (const o of [g, piv, spot]) { o.visible = false; o.userData.noCull = true; o.frustumCulled = false; o.traverse(q => { q.frustumCulled = false; if (q.isMesh) q.castShadow = false; }); scene.add(o); } spot.renderOrder = 3;
+  E2.heli = { g, rotor, tr, piv, cone, spot, blink, blink2, on: false, x: 0, y: 0, z: 0, a: 0, fireT: 3, sndT: 0, leave: 0 }; }
+function e2Heli(dt, me) { const W = G.wanted, want = W >= 5 && G.mode !== "race" && G.mode !== "blitz" && !SV.noPolice && !G.resp; if (!E2.heli) { if (!want) return; e2HeliBuild(); } const H = E2.heli;
+  if (want && !H.on) { H.on = true; H.leave = 0; const a = gr() * TAU; H.x = me.x + Math.cos(a) * 240; H.z = me.z + Math.sin(a) * 240; H.y = heightAt(me.x, me.z) + 70; popText("🚁 POLİS HELİKOPTERİ!", "#3a78ff", { sub: "Havadan takipteler · spot ışığından kaç!", size: 30, life: 2.4 }); }
+  if (!H.on) return; if (!want) H.leave += dt; if (H.leave > 7) { H.on = false; H.g.visible = H.piv.visible = H.spot.visible = false; return; }
+  const gy = heightAt(me.x, me.z), orb = G.t * 0.32, tx = H.leave ? H.x + Math.cos(H.a) * 30 : me.x + Math.cos(orb) * 20 + (me.vx || 0) * 1.2, tz = H.leave ? H.z + Math.sin(H.a) * 30 : me.z + Math.sin(orb) * 20 + (me.vz || 0) * 1.2, ty = H.leave ? H.y + 12 : gy + 34;
+  const k = Math.min(1, dt * (H.leave ? 0.6 : 0.9)); H.x += (tx - H.x) * k; H.z += (tz - H.z) * k; H.y += (ty - H.y) * Math.min(1, dt * 0.7);
+  const fa = H.leave ? H.a : Math.atan2(me.z - H.z, me.x - H.x); let da = fa - H.a; while (da > Math.PI) da -= TAU; while (da < -Math.PI) da += TAU; H.a += da * Math.min(1, dt * 1.5);
+  const vis = !G.indoor && G.state === "play"; H.g.visible = vis; H.g.position.set(H.x, H.y, H.z); H.g.rotation.set(0, -H.a, 0.12); H.rotor.rotation.y += dt * 38; H.tr.rotation.z += dt * 50; H.blink.visible = G.t % 1 < 0.2; H.blink2.visible = G.t % 0.6 < 0.3;
+  /* spot ışığı: oyuncuya kilitli, hafif sallanır */ const sx = me.x + Math.sin(G.t * 1.3) * 1.2, sz = me.z + Math.cos(G.t * 1.1) * 1.2, sy = heightAt(sx, sz), sl = Math.hypot(sx - H.x, sy - (H.y - 1.2), sz - H.z), on = vis && !H.leave;
+  H.piv.visible = H.spot.visible = on; if (on) { H.piv.position.set(H.x, H.y - 1.2, H.z); H.piv.lookAt(sx, sy, sz); H.cone.scale.set(4.6, 4.6, sl); H.cone.material.opacity = 0.09 + NIGHT * 0.08; H.spot.position.set(sx, sy + 0.1, sz); H.spot.scale.setScalar(4.6); H.spot.material.opacity = 0.32 + NIGHT * 0.3; }
+  const d = Math.hypot(H.x - me.x, H.z - me.z); H.sndT -= dt; if (H.sndT <= 0 && vis) { H.sndT = 0.085; try { if (AU.ok) noiseHit(0.05, "lowpass", 170, clamp(0.5 - d / 300, 0, 0.42)); } catch (e) { } }
+  /* keskin nişancı (kapıdan): ara ara ateş */ H.fireT -= dt; if (on && H.fireT <= 0 && d < 70) { H.fireT = GR(2.2, 3.6); const my = sy + (G.pv ? 1.0 : 1.2), hit = gr() < (G.pv ? 0.22 : 0.3) - e2Spd(me) / 80, ox = H.x + Math.sin(H.a) * 1.1, oz = H.z - Math.cos(H.a) * 1.1;
+    w99Tracer(ox, H.y - 0.6, oz, hit ? me.x : me.x + GR(-2, 2), hit ? my : my + GR(-0.5, 0.6), hit ? me.z : me.z + GR(-2, 2), 0xffd090, 0.08); w99Snd("rifle", 0.55); try { sparks(me.x + (hit ? 0 : GR(-2, 2)), my - 0.4, me.z + (hit ? 0 : GR(-2, 2)), 4, 0, 0); } catch (e) { }
+    if (hit) { if (G.pv) { try { damageCar(G.pv, 3); G.pv.gunT = G.t; } catch (e) { } w99Hurt(2.5, 0, 0); } else w99Hurt(GR(5, 8), 0, 0); } if (gr() < 0.35) hint("🚁 Helikopter keskin nişancısı ateş ediyor!", 1.2); } }
+function e2PoliceTick(dt) { const me = e2Me(); if (!me || G.state !== "play") return; e2Roadblock(me); e2Swat(dt, me); e2Heli(dt, me); }
+
+/* ---------------- SIKIŞMADAN KURTUL ---------------- */
+function e2Unstick() { try { if (G.ride) endRide(); } catch (e) { } try { if (G.wheel) dropWheel(); } catch (e) { } G.seq = null; const v = G.pv;
+  if (typeof unstuck91 === "function") { try { if (!v && G.walker) { binReset(); G.walker.swim = null; G.walker.ko = false; G.walker.fallA = 0; G.walker.getK = 0; G.walker.y = undefined; } if (v) { v.vy = 0; v.air = 0; } if (unstuck91(false)) { if (v) { v.y = heightAt(v.x, v.z); v.pitch = 0; v.roll = 0; } return; } } catch (e) { } }
+  if (v) { resetCar(); v.vy = 0; v.air = 0; v.pitch = 0; v.roll = 0; v.y = heightAt(v.x, v.z); v.stall = v.hp > 0 ? false : v.stall; }
+  else if (G.walker) { const w = G.walker; try { binReset(); } catch (e) { } w.swim = null; const q = nearestEdgePt(w.x, w.z);
+    if (q) { const e = q.e, nx = -e.dz, nz = e.dx; let ok = false; for (const s of [1, -1]) { const x = q.x + nx * s * (e.hw + 1.3), z = q.z + nz * s * (e.hw + 1.3); if (!pointInBuilding(x, z) && walkAt(x, z)) { w.x = x; w.z = z; ok = true; break; } } if (!ok) { w.x = q.x; w.z = q.z; } w.a = Math.atan2(e.dz, e.dx); }
+    w.state = "walk"; w.jy = 0; w.vy = 0; w.ox = w.oz = 0; w.ko = false; w.fallA = 0; w.getK = 0; w.y = undefined; G.cam.a = w.a; camera.position.set(w.x - Math.cos(w.a) * 5, heightAt(w.x, w.z) + 3, w.z - Math.sin(w.a) * 5); }
+  popText("🧭 KURTARILDIN", "#7af0ff", { sub: "En yakın açık yola taşındın", size: 26, life: 1.6 }); try { sfxChime(); } catch (e) { } }
+function e2PauseBtn() { const card = document.querySelector("#pause .card"); if (!card || card.querySelector('[data-e2="unstick"]')) return; const old = card.querySelector('[data-act91="unstuck"]'); if (old) old.remove(); /* v.91'deki aynı düğme: tek düğmede birleşti */ const b = document.createElement("button"); b.className = "nb big"; b.dataset.e2 = "unstick"; b.id = "btnUnstick2"; b.innerHTML = "<span>🧭 SIKIŞMADAN KURTUL</span><small>EN YAKIN YOLA TAŞI</small>";
+  const after = card.querySelector('[data-act="restart71"]') || card.querySelector('[data-act="resume"]'); after.insertAdjacentElement("afterend", b);
+  b.addEventListener("click", e => { e.stopPropagation(); try { resumeGame(); } catch (er) { } e2Unstick(); }); }
+
+/* ---------------- ARAYÜZ: 📱 telefon, görev paneli ---------------- */
+function e2Css() { const st = document.createElement("style"); st.textContent = `
+#e2pb{position:fixed;z-index:31;display:none;align-items:center;gap:6px;height:40px;padding:0 12px 0 9px;border-radius:20px;border:2px solid #ffd23a;background:linear-gradient(#2a2108,#120d02);color:#fff;font:900 13px "Trebuchet MS",system-ui;letter-spacing:.04em;box-shadow:0 3px 12px rgba(0,0,0,.5);touch-action:manipulation}
+#e2pb i{font-style:normal;font-size:20px}#e2pb.act{border-color:#7affa0;animation:e2pulse 1.4s ease-in-out infinite}@keyframes e2pulse{50%{box-shadow:0 0 18px rgba(122,255,160,.7)}}
+body.e2on #e2pb{display:flex}
+#e2ph{position:fixed;inset:0;z-index:62;display:none;align-items:center;justify-content:center;background:rgba(4,2,10,.6)}#e2ph.on{display:flex}
+#e2ph .fr{width:min(92vw,390px);max-height:94vh;overflow:auto;border-radius:30px;border:3px solid #3a3a46;background:#0b0b12;box-shadow:0 0 0 6px #15151c,0 10px 40px rgba(0,0,0,.7);color:#fff;font-family:"Trebuchet MS",system-ui;padding:10px 12px 14px}
+#e2ph .nt{width:90px;height:6px;border-radius:3px;background:#2a2a34;margin:2px auto 8px}
+#e2ph .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}#e2ph .hd b{font-size:19px;letter-spacing:.06em;color:#ffd23a;text-shadow:0 0 10px rgba(255,210,58,.5)}#e2ph .hd small{color:#7affa0;font-weight:900;font-size:13px}
+#e2ph .mc{display:flex;gap:10px;align-items:center;padding:9px;margin:7px 0;border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.1)}
+#e2ph .mc i{font-style:normal;font-size:30px;width:42px;text-align:center}#e2ph .mc div{flex:1;min-width:0}#e2ph .mc b{display:block;font-size:14px}#e2ph .mc em{font-style:normal;color:#7affa0;font-weight:900;font-size:13px}#e2ph .mc small{display:block;color:#c8c0d8;font-size:11px;line-height:1.25;margin-top:2px}
+#e2ph .mc button{border:0;border-radius:12px;padding:9px 10px;font:900 13px "Trebuchet MS",system-ui;color:#111;background:#ffd23a;min-width:78px}#e2ph .mc button.stop{background:#ff4a4a;color:#fff}
+#e2ph .ac{border-color:#7affa0;background:linear-gradient(135deg,rgba(60,255,140,.16),rgba(60,255,140,.04))}
+#btnUnstick2{background:linear-gradient(180deg,#22c8b8,#0a7f92)!important;border-color:#a0fff0!important;color:#fff!important}
+#e2ph .cl{margin-top:6px;width:100%;border:0;border-radius:14px;padding:10px;font:900 15px "Trebuchet MS",system-ui;background:#2a2a34;color:#fff}#e2ph .nm{color:#ffb0b0;font-size:12px;text-align:center;margin:4px 0}
+#e2ob{position:fixed;left:10px;top:210px;z-index:24;display:none;width:max-content;max-width:min(62vw,250px);padding:6px 11px 7px;border-radius:14px;background:rgba(8,6,16,.8);border:2px solid #ffd23a;color:#fff;text-align:left;font:800 12px "Trebuchet MS",system-ui;line-height:1.25;pointer-events:none;box-shadow:0 3px 12px rgba(0,0,0,.4)}
+#e2ob b{display:block;font-size:12.5px;letter-spacing:.04em}#e2ob span{display:block;margin-top:1px}#e2ob u{text-decoration:none;color:#ffd23a;font-weight:900}body.e2ob #e2ob{display:block}`; document.head.appendChild(st); }
+function e2Ui() { if (E2.ui) return; E2.ui = true; e2Css();
+  const b = document.createElement("button"); b.id = "e2pb"; b.innerHTML = "<i>📱</i><span>GÖREVLER</span>"; document.body.appendChild(b);
+  b.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); try { auInit(); } catch (er) { } e2Phone(!$("e2ph").classList.contains("on")); });
+  const ph = document.createElement("div"); ph.id = "e2ph"; ph.innerHTML = '<div class="fr"><div class="nt"></div><div class="hd"><b>📱 GÖREVLER</b><small></small></div><div class="ls"></div><button class="cl" type="button">Telefonu Kapat</button></div>'; document.body.appendChild(ph);
+  ph.addEventListener("pointerdown", e => { const t = e.target; if (t === ph || t.classList.contains("cl")) { e.preventDefault(); e2Phone(false); return; } const bb = t.closest("button[data-m]"); if (bb) { e.preventDefault(); const m = bb.dataset.m; if (m === "stop") { e2End(false, true); popText("GÖREV BIRAKILDI", "#ffb0b0", { size: 24, life: 1.4 }); e2Phone(false); } else e2Start(m); } });
+  const ob = document.createElement("div"); ob.id = "e2ob"; document.body.appendChild(ob);
+  addEventListener("keydown", e => { if (e.code === "KeyG" && (G.state === "play") && !e.repeat) { e2Phone(!$("e2ph").classList.contains("on")); } else if (e.code === "Escape" && $("e2ph").classList.contains("on")) { e.stopImmediatePropagation(); e2Phone(false); } }, true); }
+function e2Phone(on) { const ph = $("e2ph"); if (!ph) return; if (!on) { ph.classList.remove("on"); return; } const S = e2SV(), M = E2.mis; let h = "";
+  ph.querySelector(".hd small").textContent = "Cüzdan " + money(SV.wallet);
+  if (M) { const D = E2M[M.k]; h += `<div class="mc ac"><i>${D.ic}</i><div><b>AKTİF: ${D.n}</b><small>${M.obj} · ⏱ ${e2Fmt(M.lim - M.t)}</small></div><button type="button" class="stop" data-m="stop">BIRAK</button></div>`; }
+  if (!e2Ok()) h += '<div class="nm">Görevler Serbest Gezinti ve Yaya Olarak Gez modlarında açılır.</div>';
+  for (const k of E2_ORDER) { const D = E2M[k], n = S.done[k] || 0; h += `<div class="mc"><i>${D.ic}</i><div><b>${D.n}</b><em>+${money(D.pay)}</em><small>${D.d}${n ? " · ✔ " + n + " kez" : ""}</small></div><button type="button" data-m="${k}" ${e2Ok() ? "" : "disabled"}>${M && M.k === k ? "YENİDEN" : "BAŞLAT"}</button></div>`; }
+  h += `<div class="nm" style="color:#9a92b0">Toplam görev kazancı: ${money(S.earned || 0)} · Kısayol: G</div>`; ph.querySelector(".ls").innerHTML = h; ph.classList.add("on"); try { sfxClick(); } catch (e) { } }
+function e2HudNow() { E2.uiT = 0; E2.hudKey = ""; }
+function e2UiTick() { const b = $("e2pb"); if (!b) return; const play = G.state === "play" && !G.resp; document.body.classList.toggle("e2on", play && G.mode === "cruise"); if (!play) { document.body.classList.remove("e2ob"); return; }
+  const mm = G.mm; if (mm) { const port = innerHeight > innerWidth, x = Math.round(mm.x + mm.r + 4), y = Math.round(mm.y + mm.r * (port ? 0.15 : 0.35)); if (b.dataset.p !== x + "," + y) { b.dataset.p = x + "," + y; b.style.left = x + "px"; b.style.top = y + "px"; } }
+  b.classList.toggle("act", !!E2.mis); const M = E2.mis, ob = $("e2ob"); document.body.classList.toggle("e2ob", !!M);
+  if (M) { const D = E2M[M.k], me = e2Me(), T = M.k === "vip" && M.phase === "escape" && G.pv !== M.car && M.car ? M.car : M.tgt, d = me && T ? Math.round(dist(me.x, me.z, T.x, T.z)) : 0, port = innerHeight > innerWidth;
+    let extra = ""; if (M.k === "car" && M.v && M.phase === "drive") extra = " · 🚗 " + Math.round(carHP(M.v)) + "%"; if (M.k === "gang" && M.phase === "fight") extra = " · 💀 " + M.gang.filter(p => !p.dead).length + " kaldı";
+    const html = `<b style="color:${D.col}">${D.ic} ${D.n.toLocaleUpperCase("tr")}</b><span>${M.obj}</span><span><u>⏱ ${e2Fmt(M.lim - M.t)}</u> · ${M.k === "gang" && M.phase === "fight" ? "" : "📍 " + d + " m · "}${M.tgt.name}${extra}</span>`;
+    if (html !== E2.hudKey) { E2.hudKey = html; ob.innerHTML = html; ob.style.borderColor = D.col; }
+    if (G.mm) { const k = Math.round(G.mm.x - G.mm.r + 4) + "," + Math.round(G.mm.y + G.mm.r + 10); if (ob.dataset.p !== k) { ob.dataset.p = k; const [l, t] = k.split(","); ob.style.left = l + "px"; ob.style.top = t + "px"; } } }
+  if ($("e2ph").classList.contains("on") && G.t - (E2.phT || 0) > 1) { E2.phT = G.t; if (M) e2Phone(true); } }
+setInterval(() => { try { if (G.state !== "play") { document.body.classList.remove("w99on", "e2on", "e2ob"); const ph = $("e2ph"); if (ph && G.state !== "pause") ph.classList.remove("on"); } } catch (e) { } }, 250);
+
+/* ---------------- HUD: hedef yazısı, karakter konuşmaları, mini harita ---------------- */
+{ const _dh2 = drawHUD; drawHUD = function () { const r = _dh2.apply(this, arguments); try { if (G.state !== "play") return r; const c = hctx; c.setTransform(HDPR, 0, 0, HDPR, 0, 0);
+    for (const p of E2.act) { if (p.hidden || !p.say || !(p.sayT > 0) || !p.m.g.visible) continue; const s = toScreen(p.x, heightAt(p.x, p.z) + 2.15, p.z); if (s) bubble(c, s[0], s[1], p.say); }
+    const M = E2.mis; if (M && M.tgt) { const T = M.tgt, me = e2Me(), s = toScreen(T.x, heightAt(T.x, T.z) + (M.k === "gang" ? 4 : 3.2), T.z); if (s && me) { const d = Math.round(dist(me.x, me.z, T.x, T.z)), col = "#" + (T.col || 0xffd23a).toString(16).padStart(6, "0"); c.save(); c.textAlign = "center"; c.font = "900 13px 'Trebuchet MS',system-ui"; c.lineWidth = 4; c.strokeStyle = "rgba(0,0,0,.75)"; const t1 = "▼ " + d + " m"; c.strokeText(t1, s[0], s[1]); c.fillStyle = col; c.fillText(t1, s[0], s[1]); c.restore(); } } } catch (e) { } return r; }; }
+{ const _mm2 = drawMinimap; drawMinimap = function (c, x, y, size) { const r = _mm2.apply(this, arguments); try { if (G.state !== "play") return r; const fc = freeCamOn(), me = fc ? { x: FC.x, z: FC.z } : G.pv || G.walker; if (!me) return r;
+    const range = fc ? clamp(160 + FC.h * 1.6, 260, 700) : 230 + clamp(Math.hypot((G.pv || {}).vx || 0, (G.pv || {}).vz || 0) * 4, 0, 130), sc = size / (2 * range), cx = x + size / 2, cy = y + size / 2, heading = SV.set.rot ? (fc ? FC.yaw : G.cam.a) : -Math.PI / 2;
+    const P = (tx, tz, clampEdge) => { const dx = tx - me.x, dz = tz - me.z, ang = Math.atan2(dz, dx) - heading - Math.PI / 2; let d = Math.hypot(dx, dz) * sc; if (d > size / 2 - 7) { if (!clampEdge) return null; d = size / 2 - 7; } return [cx + Math.cos(ang) * d, cy + Math.sin(ang) * d]; };
+    c.save(); for (const p of E2.act) { if (p.hidden || p.dead || p.role === "vip") continue; const q = P(p.x, p.z); if (!q) continue; c.fillStyle = p.role === "swat" ? "#2a6aff" : "#ff2a2a"; c.strokeStyle = "#000"; c.lineWidth = 1; c.beginPath(); c.arc(q[0], q[1], 3.2, 0, TAU); c.fill(); c.stroke(); }
+    if (E2.heli && E2.heli.on) { const q = P(E2.heli.x, E2.heli.z, true); if (q) { c.font = "13px system-ui"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("🚁", q[0], q[1]); } }
+    if (E2.rb) { const q = P(E2.rb.x, E2.rb.z); if (q) { c.fillStyle = "#3a78ff"; c.fillRect(q[0] - 5, q[1] - 2, 10, 4); c.fillStyle = "#ff3030"; c.fillRect(q[0] - 5, q[1] - 2, 3, 4); c.fillRect(q[0] + 2, q[1] - 2, 3, 4); } }
+    const M = E2.mis; if (M && M.tgt) { const q = P(M.tgt.x, M.tgt.z, true), col = "#" + (M.tgt.col || 0xffd23a).toString(16).padStart(6, "0"); if (q) { const pr = 5 + Math.sin(G.t * 8) * 1.3; c.fillStyle = "#000"; c.beginPath(); c.arc(q[0], q[1], pr + 2, 0, TAU); c.fill(); c.fillStyle = col; c.beginPath(); c.arc(q[0], q[1], pr, 0, TAU); c.fill(); }
+      if (M.zone && M.k === "gang") { const z = P(M.zone.x, M.zone.z); if (z) { c.strokeStyle = "rgba(255,40,40,.9)"; c.lineWidth = 2; c.beginPath(); c.arc(z[0], z[1], Math.max(6, M.zone.r * sc), 0, TAU); c.stroke(); } } }
+    c.restore(); } catch (e) { } return r; }; }
+{ const _bm2 = drawBigMap; drawBigMap = function () { const r = _bm2.apply(this, arguments); try { const M = E2.mis, Mi = G.mapInv; if (!M || !M.tgt || !Mi) return r; const c = $("bigMapC").getContext("2d"), P = Mi.rot ? (x, z) => [Mi.ox + (MH - z) * Mi.sc, Mi.oy + x * Mi.sc] : (x, z) => [Mi.ox + x * Mi.sc, Mi.oy + z * Mi.sc];
+    const [x, y] = P(M.tgt.x, M.tgt.z), col = "#" + (M.tgt.col || 0xffd23a).toString(16).padStart(6, "0"), D = E2M[M.k]; c.save(); c.fillStyle = col; c.strokeStyle = "#000"; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y); c.arc(x, y - 18, 11, Math.PI * 0.75, Math.PI * 2.25); c.closePath(); c.fill(); c.stroke();
+    c.font = "14px system-ui"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(D.ic, x, y - 18); c.font = "900 11px system-ui"; c.lineWidth = 3; c.strokeText(M.tgt.name, x, y - 36); c.fillStyle = "#fff"; c.fillText(M.tgt.name, x, y - 36); c.restore(); } catch (e) { } return r; }; }
+
+/* ---------------- dünya temizliği / her kare ---------------- */
+{ const _cw2 = clearWorld; clearWorld = function () { try { E2.mis = null; E2.rb = null; if (E2.bars) for (const g of E2.bars) g.visible = false; E2.vans = []; e2FreeAll(); if (E2.heli) { E2.heli.on = false; E2.heli.g.visible = E2.heli.piv.visible = E2.heli.spot.visible = false; } E2.rbT = -99; E2.swT = 0; } catch (e) { } return _cw2.apply(this, arguments); }; }
+{ const _uf2 = updateFight; updateFight = function (dt) { const r = _uf2.apply(this, arguments); try { e2Tick(dt); } catch (e) { if (!E2.err++) console.warn("e2", e); } return r; }; }
+function e2Tick(dt) { e2Ui(); e2PauseBtn(); e2Fuse(); e2MisTick(dt); e2PoliceTick(dt); e2ActTick(dt); e2MkTick(); E2.uiT -= dt; if (E2.uiT <= 0) { E2.uiT = 0.2; e2UiTick(); } }
+</script>
 </body>
 </html>
