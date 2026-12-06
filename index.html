@@ -7103,7 +7103,7 @@ const GLB_RAW = {"car_police": "H4sIAAAAAAAC/817C3xT1f34aZM0aZv2JqFvCgl9o33c3Hvz
    Tek dosya: grafikler three.js ile kodla, sesler Web Audio ile üretilir.
    Birim: 1 = 1 metre. x doğu, z güney, y yukarı.
    ===================================================================== */
-const VER = "v.4";
+const VER = "v.5";
 const MW = 2000, MH = 1400;            // harita boyutu (metre)
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 let rnd = mulberry32(170219);
@@ -27493,6 +27493,219 @@ function a4Tick(dt) { a4Init(); if (!A4.ok) return; A4.hideR = a4HideR(); a4Fx(d
 function a4Reset() { try { if (A4.amb) a4AmbEnd(false); if (A4.fire) a4FireEnd(false); if (A4.tow) a4TowEnd(false); for (const p of A4.act.slice()) a4Free(p); A4.cops.length = 0; if (A4.ring) A4.ring.g.visible = false; if (A4.ch) A4.ch.classList.remove("on"); } catch (e) { } }
 { const _cw = clearWorld; clearWorld = function () { a4Reset(); return _cw.apply(this, arguments); }; }
 setInterval(() => { try { if (G.state === "menu") { if (A4.ch) A4.ch.classList.remove("on"); if (A4.ring) A4.ring.g.visible = false; } } catch (e) { } }, 300);
+
+</script>
+<script>
+/* =====================================================================
+   v.135 — İSTANBUL POLİGON & AV BAYİİ BAŞTAN TASARIM + SİLAH KULLANIMI
+   (proje-2 3 Kardeşler Taksi ve proje-5 ETA ortak; her iki yakadaki iki dükkân)
+   DIŞ CEPHE
+   • Gömülüp yarı kesilen tabela kaldırıldı; yeni ışıklı tabela duvardan öne
+     çıkarıldı (çıkıntıların önünde), kapının tam ortasına geniş ortalandı.
+   • Vitrin önündeki ağaçlar kaldırım kenarına taşındı; vitrinlerde ışıklı ahşap
+     silah panoları (AK-47, dürbünlü av tüfeği, pompalı, tabanca), mermi kutuları,
+     el bombası, çelik yelekli manken. Açık cam kapı: [E] İçeri Gir.
+   İÇ MEKÂN
+   • Duvara saplanan tabelalar ve beyaz beton blok kaldırıldı; tabelalar duvar
+     ortalarına orantılı hizalandı.
+   • L-şekilli cam-ahşap satış bankosu + arkasında üniformalı Silah Satıcısı
+     ([E] Silah, Mermi & Çelik Yelek Satın Al), arka duvarda ışıklı ahşap silah
+     panoları, cam tezgâhlarda detaylı 3D silahlar, kask & çelik yelek mankenleri.
+   • Lolipop hedefler kaldırıldı: ses yalıtımlı bölmelerle ayrılmış Hat 1-2-3,
+     atış masaları (kulaklık + mermi kutuları), tavandan raylı sistemle sarkan
+     insan silüetli kâğıt hedefler, çelik mermi tutucu, tavan perdeleri
+     ([E] Poligon Atış Talimi Yap) + Poligon Eğitmeni.
+   SİLAH KULLANIMI
+   • POLİGON menüsünde alınan silahlar artık sağdaki silah seçme kutusuna gelir
+     ve elde kullanılır (eski alınanlar da otomatik eklenir); Silah sekmesi
+     doğrudan Silahçı menüsünü açar.
+   PERFORMANS: iç mekân yalnız kapıdan girince görünür; tüm parçalar malzeme
+   başına birleştirilmiş (birkaç çizim çağrısı); gölge yok, ışık eklenmez,
+   70 m gizleme kuralları aynen geçerli.
+   ===================================================================== */
+const P135 = { done: new WeakSet(), fac: new WeakSet(), err: 0 };
+
+/* ---------------- malzemeler ---------------- */
+function M135(k) { const D = { blk: [0x17181b, 0.65, 0.32], gry: [0x3a3d44, 0.6, 0.38], wood: [0x7a4a24, 0.05, 0.55], walnut: [0x5a3418, 0.05, 0.5], mag: [0x5a2a14, 0.2, 0.5], olive: [0x3e5a2a, 0.2, 0.6], brass: [0xc8a040, 0.8, 0.3], steel: [0xa8b0b8, 0.7, 0.3], poly: [0x22252a, 0.1, 0.6] }[k] || [0x888888, 0.3, 0.5];
+  return M115("g135" + k, { color: D[0], metalness: D[1], roughness: D[2] }); }
+const _m135 = new THREE.Matrix4(), _q135 = new THREE.Quaternion(), _e135 = new THREE.Euler(), _v135 = new THREE.Vector3(), _s135 = new THREE.Vector3(1, 1, 1);
+function mtx135(x, y, z, rx, ry, rz, s) { _e135.set(rx || 0, ry || 0, rz || 0, "YXZ"); _q135.setFromEuler(_e135); _s135.setScalar(s || 1); return new THREE.Matrix4().compose(_v135.set(x, y, z), _q135, _s135); }
+function part135(bins, mk, geo, x, y, z, rx, M) { if (rx) geo.rotateX(rx); geo.translate(x, y, z); if (M) geo.applyMatrix4(M); bin112(bins, typeof mk === "string" ? M135(mk) : mk, geo); }
+/* detaylı silah modelleri (namlu +z, yukarı +y, metre ölçeği) */
+function gun135(bins, k, M) { const B = (w, h, d) => new THREE.BoxGeometry(w, h, d), C = (r1, r2, h, s) => new THREE.CylinderGeometry(r1, r2, h, s || 10).rotateX(Math.PI / 2), T = (r, t, a) => new THREE.TorusGeometry(r, t, 5, 12, a || Math.PI * 2);
+  if (k === "pistol") { part135(bins, "blk", B(0.03, 0.032, 0.19), 0, 0.035, 0.05, 0, M); part135(bins, "gry", B(0.028, 0.02, 0.16), 0, 0.012, 0.045, 0, M); part135(bins, "steel", C(0.0055, 0.0055, 0.014, 8), 0, 0.037, 0.148, 0, M);
+    part135(bins, "poly", B(0.03, 0.1, 0.042), 0, -0.04, -0.022, -0.25, M); part135(bins, "gry", B(0.032, 0.012, 0.045), 0, -0.092, -0.036, -0.25, M);
+    part135(bins, "blk", T(0.017, 0.003, Math.PI).rotateY(Math.PI / 2).rotateX(Math.PI), 0, 0.0, 0.03, 0, M); part135(bins, "steel", B(0.006, 0.018, 0.006), 0, -0.004, 0.026, 0, M);
+    part135(bins, "steel", B(0.006, 0.009, 0.008), 0, 0.055, 0.138, 0, M); part135(bins, "steel", B(0.02, 0.009, 0.008), 0, 0.055, -0.035, 0, M); for (let i = 0; i < 4; i++) part135(bins, "gry", B(0.031, 0.026, 0.003), 0, 0.036, -0.03 + i * 0.008, 0, M); }
+  else if (k === "shotgun") { part135(bins, "blk", C(0.012, 0.012, 0.64), 0, 0.04, 0.4, 0, M); part135(bins, "blk", C(0.011, 0.011, 0.5), 0, 0.012, 0.33, 0, M); part135(bins, "wood", C(0.022, 0.022, 0.22, 12), 0, 0.014, 0.27, 0, M);
+    for (let i = 0; i < 5; i++) part135(bins, "walnut", T(0.0225, 0.003).rotateY(Math.PI / 2).rotateZ(Math.PI / 2), 0, 0.014, 0.18 + i * 0.04, 0, M);
+    part135(bins, "gry", B(0.042, 0.072, 0.2), 0, 0.022, 0.0, 0, M); part135(bins, "blk", T(0.019, 0.0035, Math.PI).rotateY(Math.PI / 2).rotateX(Math.PI), 0, -0.016, -0.03, 0, M); part135(bins, "steel", B(0.006, 0.02, 0.006), 0, -0.02, -0.032, 0, M);
+    part135(bins, "wood", B(0.038, 0.082, 0.34), 0, -0.02, -0.27, 0.12, M); part135(bins, "blk", B(0.042, 0.115, 0.022), 0, -0.05, -0.445, 0.12, M); part135(bins, "brass", new THREE.SphereGeometry(0.0045, 6, 5), 0, 0.055, 0.715, 0, M); }
+  else if (k === "rifle") { part135(bins, "blk", B(0.045, 0.07, 0.3), 0, 0.02, 0.03, 0, M); part135(bins, "gry", B(0.043, 0.016, 0.28), 0, 0.062, 0.03, 0, M); part135(bins, "blk", C(0.009, 0.009, 0.42), 0, 0.03, 0.39, 0, M); part135(bins, "blk", C(0.013, 0.012, 0.045), 0, 0.03, 0.6, 0, M);
+    part135(bins, "gry", C(0.008, 0.008, 0.22), 0, 0.058, 0.32, 0, M); part135(bins, "wood", B(0.04, 0.024, 0.16), 0, 0.06, 0.3, 0, M); part135(bins, "wood", B(0.052, 0.052, 0.18), 0, 0.012, 0.27, 0, M);
+    part135(bins, "steel", B(0.008, 0.045, 0.01), 0, 0.058, 0.56, 0, M); part135(bins, "steel", B(0.022, 0.013, 0.032), 0, 0.068, 0.15, 0, M);
+    for (let i = 0; i < 5; i++) part135(bins, "mag", B(0.03, 0.05, 0.042), 0, -0.04 - i * 0.042, 0.1 + i * 0.022, 0.22 + i * 0.13, M);
+    part135(bins, "walnut", B(0.03, 0.09, 0.042), 0, -0.05, -0.05, -0.35, M); part135(bins, "blk", T(0.018, 0.0035, Math.PI).rotateY(Math.PI / 2).rotateX(Math.PI), 0, -0.018, 0.02, 0, M);
+    part135(bins, "wood", B(0.04, 0.075, 0.27), 0, -0.012, -0.24, 0.12, M); part135(bins, "blk", B(0.042, 0.09, 0.015), 0, -0.03, -0.375, 0.12, M); }
+  else if (k === "av") { /* dürbünlü av tüfeği */ part135(bins, "blk", C(0.009, 0.008, 0.56), 0, 0.035, 0.45, 0, M); part135(bins, "gry", B(0.04, 0.05, 0.22), 0, 0.03, 0.06, 0, M); part135(bins, "steel", C(0.006, 0.006, 0.05, 6).rotateY(Math.PI / 2), 0.03, 0.04, -0.02, 0, M); part135(bins, "steel", new THREE.SphereGeometry(0.009, 6, 5), 0.057, 0.04, -0.02, 0, M);
+    part135(bins, "walnut", B(0.05, 0.06, 0.36), 0, 0.012, 0.3, 0, M); part135(bins, "walnut", B(0.042, 0.1, 0.38), 0, -0.02, -0.22, 0.14, M); part135(bins, "blk", B(0.045, 0.12, 0.02), 0, -0.05, -0.41, 0.14, M); part135(bins, "blk", T(0.018, 0.0035, Math.PI).rotateY(Math.PI / 2).rotateX(Math.PI), 0, -0.012, 0.03, 0, M);
+    part135(bins, "blk", C(0.017, 0.017, 0.3, 12), 0, 0.095, 0.06, 0, M); part135(bins, "blk", C(0.027, 0.017, 0.07, 12), 0, 0.095, 0.24, 0, M); part135(bins, "blk", C(0.017, 0.022, 0.05, 12), 0, 0.095, -0.115, 0, M);
+    part135(bins, "steel", new THREE.CylinderGeometry(0.026, 0.026, 0.003, 12).rotateX(Math.PI / 2), 0, 0.095, 0.276, 0, M); for (const z of [0.0, 0.13]) part135(bins, "gry", B(0.04, 0.04, 0.02), 0, 0.068, z, 0, M); part135(bins, "gry", C(0.008, 0.008, 0.03).rotateX(Math.PI / 2), 0, 0.118, 0.06, 0, M); }
+  else if (k === "grenade") { part135(bins, "olive", new THREE.SphereGeometry(0.034, 12, 10).scale(1, 1.25, 1), 0, 0, 0, 0, M); for (let i = -1; i <= 1; i++) part135(bins, "olive", T(0.034 * Math.cos(i * 0.5), 0.004).rotateX(Math.PI / 2), 0, i * 0.017, 0, 0, M);
+    part135(bins, "gry", new THREE.CylinderGeometry(0.012, 0.014, 0.03, 10), 0, 0.052, 0, 0, M); part135(bins, "gry", B(0.012, 0.075, 0.008), 0.018, 0.02, 0, -0.1, M); part135(bins, "steel", T(0.012, 0.0022), 0, 0.058, 0.022, 0, M); }
+  else if (k === "ammo") { part135(bins, "olive", B(0.16, 0.08, 0.1), 0, 0.04, 0, 0, M); part135(bins, "blk", B(0.164, 0.012, 0.104), 0, 0.082, 0, 0, M); part135(bins, "brass", B(0.06, 0.03, 0.002), 0, 0.045, 0.051, 0, M); }
+  else if (k === "muffs") { part135(bins, "blk", T(0.085, 0.009, Math.PI).rotateY(Math.PI / 2), 0, 0.03, 0, 0, M); for (const s of [-1, 1]) part135(bins, "olive", new THREE.CylinderGeometry(0.045, 0.045, 0.04, 14).rotateZ(Math.PI / 2), s * 0.085, 0.0, 0, 0, M); }
+}
+/* kask + çelik yelek mankeni */
+function vestMq135(bins, x, z, ry, s, y0) { const M = mtx135(x, y0 || 0, z, 0, ry || 0, 0, s || 1), B = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+  part135(bins, "steel", new THREE.CylinderGeometry(0.2, 0.24, 0.04, 16), 0, 0.02, 0, 0, M); part135(bins, "steel", new THREE.CylinderGeometry(0.02, 0.02, 0.95, 8), 0, 0.5, 0, 0, M);
+  part135(bins, M115("mq", { color: 0xf2efe9, roughness: 0.35 }), new THREE.CylinderGeometry(0.2, 0.16, 0.6, 14), 0, 1.25, 0, 0, M); part135(bins, M115("mq", { color: 0xf2efe9, roughness: 0.35 }), new THREE.SphereGeometry(0.12, 12, 10).scale(0.9, 1.15, 0.95), 0, 1.8, 0, 0, M);
+  part135(bins, "olive", B(0.46, 0.56, 0.36), 0, 1.24, 0, 0, M); for (const px of [-0.13, 0, 0.13]) part135(bins, M115("plate", { color: 0x2a3024, roughness: 0.6 }), B(0.11, 0.13, 0.05), px, 1.1, 0.19, 0, M); part135(bins, "blk", B(0.47, 0.05, 0.37), 0, 1.0, 0, 0, M);
+  part135(bins, M115("vtag", { color: 0xe8e8e8, roughness: 0.6 }), B(0.22, 0.05, 0.005), 0, 1.36, 0.183, 0, M);
+  part135(bins, "olive", new THREE.SphereGeometry(0.15, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.55).scale(1, 0.9, 1.08), 0, 1.86, -0.01, 0, M); part135(bins, "blk", B(0.2, 0.04, 0.03), 0, 1.82, 0.14, 0, M); }
+/* insan silüetli poligon hedef kâğıdı */
+function tgtMat135() { if (P135.tgt) return P135.tgt; const c = mkCanvas(256, 384), x = c.getContext("2d"); x.fillStyle = "#efe6cf"; x.fillRect(0, 0, 256, 384); x.fillStyle = "#151515";
+  x.beginPath(); x.arc(128, 78, 38, 0, Math.PI * 2); x.fill(); x.beginPath(); x.moveTo(70, 128); x.quadraticCurveTo(128, 104, 186, 128); x.lineTo(224, 170); x.lineTo(214, 370); x.lineTo(42, 370); x.lineTo(32, 170); x.closePath(); x.fill();
+  x.strokeStyle = "#f4f0e4"; x.lineWidth = 3; for (const r of [26, 52, 78, 104]) { x.beginPath(); x.ellipse(128, 236, r * 0.82, r, 0, 0, Math.PI * 2); x.stroke(); } x.beginPath(); x.arc(128, 78, 18, 0, Math.PI * 2); x.stroke();
+  x.fillStyle = "#f4f0e4"; x.font = "bold 18px system-ui"; x.textAlign = "center"; x.fillText("10", 128, 243); x.fillText("9", 128, 196); x.fillText("8", 128, 170); x.fillText("7", 128, 144); x.fillStyle = "#c8202a"; x.font = "bold 14px system-ui"; x.fillText("POLİGON · İSTANBUL", 128, 362);
+  P135.tgt = new THREE.MeshBasicMaterial({ map: canvasTex(c), side: THREE.DoubleSide, toneMapped: false }); return P135.tgt; }
+function foamMat135() { if (P135.foam) return P135.foam; const c = mkCanvas(128, 128), x = c.getContext("2d"); x.fillStyle = "#3a3d42"; x.fillRect(0, 0, 128, 128); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const X = i * 32, Y = j * 32, g = x.createLinearGradient(X, Y, X + 32, Y + 32); g.addColorStop(0, "#55595f"); g.addColorStop(1, "#24272b"); x.fillStyle = g; x.beginPath(); x.moveTo(X + 16, Y + 2); x.lineTo(X + 30, Y + 16); x.lineTo(X + 16, Y + 30); x.lineTo(X + 2, Y + 16); x.closePath(); x.fill(); }
+  const t = canvasTex(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 3); P135.foam = new THREE.MeshStandardMaterial({ map: t, roughness: 0.95 }); return P135.foam; }
+
+/* ---------------- İÇ MEKÂN ---------------- */
+function polRoom135(B) { const R = B.room, g = B.roomG; if (!g || P135.done.has(B)) return; P135.done.add(B); const hw = R.rw / 2, hd = R.rd / 2;
+  /* eski içerik: duvar, zemin, tavan, LED, çıkış camı ve ÇIKIŞ yazısı dışında her şey kaldırılır */
+  const keepM = new Set([M115("ledW", { color: 0xffffff, emissive: 0xfff3d6, emissiveIntensity: 1.1 }), M115("afceil", {}), M115("afledP", {}), M115("dglass", {}), M115("flconc", {})]); try { if (V115.flconc) keepM.add(V115.flconc); } catch (e) { }
+  for (const o of g.children.slice()) { let keep = false; if (o.isMesh && o.material) { const m = o.material; if (m.side === THREE.BackSide || keepM.has(m)) keep = true; else if (Math.abs(o.position.z - (hd - 0.06)) < 0.03 && Math.abs(o.position.y - 3.15) < 0.03) keep = true; } if (!keep) g.remove(o); }
+  R.cols.length = 0; B.ip.length = 0; B.lanes115 = []; B.x126 = 1; B.p135n = 0; const bins = new Map(), N = new THREE.Group(); N.name = "pol135"; g.add(N);
+  const Bx = (m, w, h, d, x, y, z, rx, ry) => { const q = new THREE.BoxGeometry(w, h, d); if (rx) q.rotateX(rx); if (ry) q.rotateY(ry); q.translate(x, y, z); bin112(bins, m, q); }, col = (x, z, w2, d2) => R.cols.push([x, z, w2, d2]);
+  const sign = (txt, w, h, bg, fg, x, y, z, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), txt112(txt, w, h, bg, fg)); m.position.set(x, y, z); m.rotation.y = ry || 0; N.add(m); return m; };
+  const wood = M115("p135wood", { color: 0x7a5232, roughness: 0.55 }), walnut = M115("p135wal", { color: 0x4a2c18, roughness: 0.5, emissive: 0x2a1408, emissiveIntensity: 0.25 }), dark = M115("p135dark", { color: 0x22262c, roughness: 0.6, metalness: 0.3 }), glass = M115("p135gl", { color: 0xd8eef8, roughness: 0.04, metalness: 0.1, transparent: true, opacity: 0.2, depthWrite: false }),
+    alu = M115("p135alu", { color: 0x8a9298, roughness: 0.35, metalness: 0.85 }), felt = M115("p135felt", { color: 0x5a1a1e, roughness: 0.95 }), led = new THREE.MeshBasicMaterial({ color: 0xffe2a8, toneMapped: false }), ledB = new THREE.MeshBasicMaterial({ color: 0x5af0ff, toneMapped: false }), yel = M115("p135yel", { color: 0xffc21a, roughness: 0.5 }),
+    wall2 = M115("p135wall", { color: 0x4a5236, roughness: 0.9 }), rub = M115("p135rub", { color: 0x1c1e20, roughness: 1 }), steel = M115("p135st", { color: 0x8a9098, roughness: 0.35, metalness: 0.75 }), foam = foamMat135(), tbl = M115("p135tbl", { color: 0x3a3f46, roughness: 0.5, metalness: 0.4 });
+  const zW = 1.2; /* dükkân | poligon ses yalıtımlı ara duvar (orta kapı x∈[-1,1]) */
+  for (const s of [-1, 1]) { const x0 = s * 1.0, x1 = s * hw, xc = (x0 + x1) / 2, w = Math.abs(x1 - x0); if (s < 0) { Bx(wall2, w, 1.0, 0.25, xc, 0.5, zW); Bx(wall2, w, 1.2, 0.25, xc, 3.2, zW); Bx(glass, w - 1.2, 1.6, 0.04, xc, 1.8, zW); Bx(dark, w - 1.1, 0.08, 0.3, xc, 1.02, zW); Bx(dark, w - 1.1, 0.08, 0.3, xc, 2.58, zW); Bx(wall2, 0.6, 1.6, 0.25, x1 + 0.3, 1.8, zW); Bx(wall2, 0.6, 1.6, 0.25, x0 - 0.3, 1.8, zW); }
+    else Bx(wall2, w, 3.8, 0.25, xc, 1.9, zW); col(xc, zW, w / 2, 0.16); }
+  Bx(wall2, 2.0, 1.4, 0.25, 0, 3.1, zW); for (const s of [-1, 1]) Bx(alu, 0.1, 2.4, 0.3, s * 1.0, 1.2, zW); Bx(alu, 2.1, 0.1, 0.3, 0, 2.4, zW);
+  /* çıkış kapısı çerçevesi (eski koyu çerçeve yerine) */ Bx(dark, 2.3, 0.2, 0.1, 0, 2.85, hd - 0.05); for (const s of [-1, 1]) Bx(dark, 0.12, 2.85, 0.1, s * 1.1, 1.42, hd - 0.05);
+  /* tabelalar: duvar yüzeyinde, ortalanmış, orantılı */
+  sign("🎯 İSTANBUL POLİGON & AV BAYİİ", 5.0, 0.55, "#1b2414", "#e0b040", 0, 3.25, zW + 0.135); sign("SİLAH SATIŞ · RUHSATLI", 3.0, 0.36, "#1b2414", "#e0b040", 4.6, 3.25, zW + 0.135);
+  sign("ZIRH & KORUYUCU EKİPMAN", 3.2, 0.4, "#1b2414", "#e0b040", -hw + 0.03, 3.05, 4.1, Math.PI / 2); sign("POLİGON · ATIŞ HATLARI", 4.8, 0.5, "#1b2414", "#ffc21a", 0, 3.4, -hd + 0.03);
+  sign("⚠ KULAKLIK VE GÖZLÜK TAKMADAN ATIŞ YAPILMAZ", 4.2, 0.36, "#ffc21a", "#1e2024", -4.6, 2.95, zW - 0.135, Math.PI); sign("▼ POLİGON GİRİŞİ ▼", 2.0, 0.26, "#0a3a18", "#7affb0", 0, 2.7, zW + 0.14);
+  /* L-şekilli cam-ahşap satış bankosu */ const zc = 2.95, xa = 1.3, xb = 6.4;
+  Bx(walnut, xb - xa, 0.9, 0.7, (xa + xb) / 2, 0.45, zc); Bx(alu, xb - xa + 0.04, 0.04, 0.74, (xa + xb) / 2, 0.92, zc); Bx(felt, xb - xa - 0.1, 0.02, 0.62, (xa + xb) / 2, 0.95, zc); Bx(glass, xb - xa, 0.34, 0.7, (xa + xb) / 2, 1.13, zc); for (const e of [-0.36, 0.36]) Bx(alu, xb - xa + 0.04, 0.03, 0.03, (xa + xb) / 2, 1.31, zc + e); Bx(led, xb - xa, 0.025, 0.025, (xa + xb) / 2, 0.08, zc + 0.36);
+  for (const x of [xa, (xa + xb) / 2, xb]) Bx(alu, 0.03, 0.34, 0.03, x, 1.13, zc + 0.35);
+  const zb = 5.1; Bx(walnut, 0.7, 0.9, zb - zc - 0.35, xb, 0.45, (zc + 0.35 + zb) / 2); Bx(alu, 0.74, 0.04, zb - zc - 0.31, xb, 0.92, (zc + 0.35 + zb) / 2); Bx(felt, 0.62, 0.02, zb - zc - 0.4, xb, 0.95, (zc + 0.35 + zb) / 2); Bx(glass, 0.7, 0.34, zb - zc - 0.35, xb, 1.13, (zc + 0.35 + zb) / 2); for (const e of [-0.36, 0.36]) Bx(alu, 0.03, 0.03, zb - zc - 0.31, xb + e, 1.31, (zc + 0.35 + zb) / 2); Bx(led, 0.025, 0.025, zb - zc - 0.35, xb - 0.36, 0.08, (zc + 0.35 + zb) / 2);
+  col((xa + xb) / 2, zc, (xb - xa) / 2 + 0.05, 0.38); col(xb, (zc + zb) / 2 + 0.17, 0.38, (zb - zc) / 2 + 0.02);
+  /* cam tezgâh içindeki silahlar (yan yatık, namlu x yönünde) */ const lay = (k, x, z, rot) => gun135(bins, k, mtx135(x, 0.975, z, 0, Math.PI / 2 + (rot || 0), Math.PI / 2));
+  lay("pistol", xa + 0.4, zc - 0.1); lay("pistol", xa + 0.9, zc + 0.12); lay("pistol", xa + 1.4, zc - 0.08); lay("rifle", xa + 2.4, zc, 0.04); lay("shotgun", xa + 3.6, zc - 0.05, -0.03); lay("grenade", xb, zc + 0.75); lay("grenade", xb + 0.12, zc + 0.95); gun135(bins, "ammo", mtx135(xb, 0.96, zc + 1.4, 0, 0.3, 0)); gun135(bins, "ammo", mtx135(xb - 0.05, 0.96, zc + 1.75, 0, -0.2, 0)); lay("pistol", xb, zc + 2.0, 1.57);
+  /* kasa + POS */ Bx(M115("p135pos", { color: 0x16181c, metalness: 0.5, roughness: 0.3 }), 0.34, 0.24, 0.05, xa + 4.4, 1.48, zc - 0.1); Bx(M115("p135scr", { color: 0x19b8ff, emissive: 0x19b8ff, emissiveIntensity: 0.7 }), 0.3, 0.18, 0.005, xa + 4.4, 1.48, zc - 0.073);
+  /* arka duvardaki ışıklı ahşap silah panoları (ara duvarın dükkân yüzü) */ const zp = zW + 0.14;
+  Bx(walnut, 5.6, 1.75, 0.05, 4.4, 1.95, zp); Bx(led, 5.6, 0.03, 0.06, 4.4, 2.86, zp + 0.05); Bx(led, 5.6, 0.03, 0.06, 4.4, 1.05, zp + 0.05); for (const x of [1.6, 7.2]) Bx(alu, 0.05, 1.8, 0.07, x, 1.95, zp);
+  const wall = (k, x, y, s) => gun135(bins, k, mtx135(x, y, zp + 0.06, 0, Math.PI / 2, 0, s || 1.15)); /* yan görünüş, namlu +x */
+  for (let i = 0; i < 3; i++) wall("rifle", 2.2 + i * 1.75, 2.55); wall("av", 2.4, 2.1); wall("av", 4.6, 2.1); wall("shotgun", 6.4, 2.1, 1.0); for (let i = 0; i < 5; i++) wall("pistol", 2.0 + i * 1.1, 1.55, 1.4);
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) Bx(steel, 0.02, 0.02, 0.07, 2.0 + i * 2.2 + j * 0.5, 2.48, zp + 0.035);
+  /* sağ duvar: dikey ahşap tüfek panosu */ Bx(walnut, 0.05, 1.8, 3.6, hw - 0.06, 1.95, 5.2); Bx(led, 0.06, 0.03, 3.6, hw - 0.1, 2.88, 5.2); for (let i = 0; i < 5; i++) gun135(bins, i % 2 ? "shotgun" : "rifle", mtx135(hw - 0.12, 1.25, 3.75 + i * 0.72, -Math.PI / 2 + 0.02, 0, 0, 1.05)); col(hw - 0.1, 5.2, 0.12, 1.8);
+  /* sol köşe: çelik yelek & kask mankenleri + kask rafı */ vestMq135(bins, -7.6, 3.0, Math.PI / 2 - 0.3); vestMq135(bins, -7.6, 4.8, Math.PI / 2 + 0.3); col(-7.6, 3.0, 0.3, 0.3); col(-7.6, 4.8, 0.3, 0.3);
+  Bx(alu, 0.4, 0.03, 3.4, -hw + 0.22, 1.75, 4.0); for (let i = 0; i < 5; i++) part135(bins, "olive", new THREE.SphereGeometry(0.15, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.55).scale(1, 0.9, 1.08), -hw + 0.26, 1.77, 2.6 + i * 0.7); Bx(led, 0.06, 0.025, 3.4, -hw + 0.06, 2.75, 4.0);
+  /* bekleme bankı */ Bx(steel, 2.4, 0.06, 0.48, -4.4, 0.46, 6.3); for (const e of [-1.0, 1.0]) Bx(steel, 0.06, 0.46, 0.44, -4.4 + e, 0.23, 6.3); col(-4.4, 6.3, 1.3, 0.3);
+  /* zemin: dükkân koyu ahşap parke şeridi + poligon kauçuk */ Bx(rub, R.rw - 0.06, 0.012, hd - 0.9 + 0.2, 0, 0.022, (-hd + 0.9 - 0.2) / 2 - 0.35); Bx(yel, R.rw - 0.4, 0.014, 0.1, 0, 0.026, -0.95);
+  /* ATIŞ HATLARI: ses yalıtımlı bölmeler, masalar, kulaklık, mermi kutuları */ const lanes = [-4.5, 0, 4.5];
+  for (const x of [-6.75, -2.25, 2.25, 6.75]) { Bx(foam, 0.14, 2.4, 2.6, x, 1.2, -1.1); Bx(dark, 0.18, 0.08, 2.64, x, 2.44, -1.1); col(x, -1.1, 0.09, 1.3); }
+  for (const x of [-hw + 0.08, hw - 0.08]) Bx(foam, 0.1, 3.0, 2.6, x, 1.5, -1.1);
+  lanes.forEach((lx, i) => { Bx(tbl, 1.5, 0.06, 0.6, lx, 0.95, -0.55); for (const s of [-1, 1]) Bx(tbl, 0.06, 0.92, 0.55, lx + s * 0.7, 0.46, -0.55); Bx(tbl, 1.5, 0.18, 0.04, lx, 0.88, -0.84); col(lx, -0.55, 0.78, 0.32);
+    gun135(bins, "muffs", mtx135(lx - 0.45, 1.0, -0.5, 0, 0.3, 0)); gun135(bins, "ammo", mtx135(lx + 0.35, 0.98, -0.45, 0, -0.2, 0)); gun135(bins, "ammo", mtx135(lx + 0.5, 0.98, -0.62, 0, 0.25, 0));
+    Bx(M115("p135gogg", { color: 0xffd24a, roughness: 0.2, transparent: true, opacity: 0.7 }), 0.16, 0.04, 0.05, lx - 0.1, 1.0, -0.4);
+    sign("HAT " + (i + 1), 0.9, 0.34, "#1b2414", "#ffffff", lx, 2.7, 0.25); sign(String(i + 1), 0.3, 0.3, "#ffc21a", "#1e2024", lx, 0.8, -0.865);
+    /* tavan rayı + sarkan silüet hedefler */ Bx(steel, 0.1, 0.08, 5.9, lx, 3.48, -3.6); for (const z of [-1.0, -3.6, -6.2]) Bx(dark, 0.04, 0.28, 0.04, lx, 3.66, z);
+    const lane = { x: lx, tg: [] }; [-2.8, -4.3, -5.8].forEach((tz, j) => { const tx = lx + (j - 1) * 0.28; Bx(dark, 0.18, 0.08, 0.14, tx, 3.4, tz); for (const s of [-1, 1]) Bx(steel, 0.008, 0.82, 0.008, tx + s * 0.22, 2.97, tz);
+      const pv = new THREE.Group(); pv.position.set(tx, 2.56, tz); N.add(pv); const bar = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.03, 0.03), steel); pv.add(bar); const p = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.93), tgtMat135()); p.position.set(0, -0.49, 0); pv.add(p); lane.tg.push({ piv: pv, down: 0, t: 0 }); });
+    B.lanes115.push(lane); B.ip.push({ x: lx, z: 0.12, r: 1.0, txt: "Poligon Atış Talimi Yap · Hat " + (i + 1) + " (10 atış · 10₺)", col: "#ff9a5a", fn: () => polShot115(B, lane) }); });
+  /* mermi tutucu (açılı çelik plakalar + kauçuk set) + tavan perdeleri */ Bx(steel, R.rw - 0.2, 3.2, 0.08, 0, 1.55, -hd + 0.45, 0.32); Bx(rub, R.rw - 0.2, 0.7, 0.7, 0, 0.35, -hd + 0.45); col(0, -hd + 0.5, hw, 0.5);
+  for (const z of [-2.55, -4.95]) Bx(dark, R.rw - 0.2, 0.55, 0.06, 0, 3.5, z, 0.35);
+  /* görevliler */ const seller = npc115(N, "m", { shirt: 0x2a3520, jacket: null, sleeve: true, pants: 0x22252c, cap64: 1, hatC: 0x2a3520, glasses: false, beard: false }, (xa + xb) / 2 - 0.4, 2.05, 0); if (seller) { const v = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.34, 0.26), M135("olive")); v.position.set(0, 1.27, 0); seller.add(v); const t = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.06), txt112("SATIŞ", 0.22, 0.06, "#2a3520", "#ffd24a")); t.position.set(0.08, 1.33, 0.135); seller.add(t); }
+  const coach = npc115(N, "m", { shirt: 0xc8202a, jacket: null, sleeve: true, pants: 0x22252c, cap64: 1, hatC: 0x1a1a1a }, -6.6, 0.55, Math.PI * 0.85); if (coach) { const t = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.06), txt112("EĞİTMEN", 0.26, 0.06, "#c8202a", "#ffffff")); t.position.set(0, 1.4, -0.135); t.rotation.y = Math.PI; coach.add(t); }
+  col((xa + xb) / 2 - 0.4, 2.05, 0.25, 0.25); col(-6.6, 0.55, 0.25, 0.25);
+  flush112(bins, N); N.traverse(o => { o.userData.keep93 = 1; o.userData.keep98 = 1; o.userData.noCol91 = 1; if (o.isMesh) o.castShadow = false; }); B.p135keep = new Set(g.children); B.p135ip = null;
+  /* etkileşimler */ B.ip.push({ x: (xa + xb) / 2 - 0.4, z: zc + 0.85, r: 1.8, txt: "Silah, Mermi & Çelik Yelek Satın Al", col: "#e0b040", fn: () => { try { if (typeof w99OpenShop === "function") { w99OpenShop(w99Near135()); return; } } catch (e) { } stOpen115("pol", "silah", B); } });
+  B.ip.push({ x: -6.6, z: 3.9, r: 1.6, txt: "Kask & Ekipman Al", col: "#7ab8ff", fn: () => stOpen115("pol", "zirh", B) });
+  B.ip.push({ x: -6.2, z: 1.0, r: 1.3, txt: "Eğitmen: Kulaklık ve gözlük tak, hattına geç!", col: "#ff9a5a", fn: () => { popText("🎯 POLİGON EĞİTMENİ", "#ff9a5a", { sub: "Hat 1-2-3 masalarında [E] ile atış talimi · 10 atış 10₺", size: 24, life: 2.4 }); } }); }
+function w99Near135() { try { const me = G.walker || G.pv; let best = null, bd = 1e9; for (const L of (WX.shops || [])) { if (!L || !L.g) continue; const d = me ? Math.hypot(L.x - me.x, L.z - me.z) : 0; if (d < bd) { bd = d; best = L; } } return best || WX.shop; } catch (e) { return null; } }
+
+/* ---------------- DIŞ CEPHE ---------------- */
+function polFacade135(Sx) { if (!Sx || !Sx.sh || P135.fac.has(Sx)) return; P135.fac.add(Sx); const D = Sx.D || ST_DEF115.pol; let half = 4.5;
+  /* eski gömülü tabela + LED şeritleri gizle */ for (const o of Sx.sh.children.slice()) { if (!o.isMesh) continue; const p = o.geometry && o.geometry.parameters; if (p && o.geometry.type === "PlaneGeometry" && Math.abs(p.height - 1.0) < 0.01 && Math.abs(o.position.y - 3.7) < 0.05) { half = (p.width - 0.45) / 2; o.visible = false; } else if (o.material && o.material.isMeshBasicMaterial && !o.material.map) o.visible = false; }
+  /* vitrin: posterler kalır, ilkel L-kutu silahlar kaldırılır */ for (const o of Sx.vit.children.slice()) { const p = o.geometry && o.geometry.parameters; if (o.isMesh && p && o.geometry.type === "PlaneGeometry" && Math.abs(p.height - 2.1) < 0.01) { o.position.z = 0.1; continue; } Sx.vit.remove(o); }
+  const bins = new Map(), N = new THREE.Group(); N.name = "pol135f"; Sx.sh.add(N); const Bx = (m, w, h, d, x, y, z) => { const q = new THREE.BoxGeometry(w, h, d); q.translate(x, y, z); bin112(bins, m, q); };
+  const walnut = M115("p135wal", { color: 0x4a2c18, roughness: 0.5, emissive: 0x2a1408, emissiveIntensity: 0.25 }), led = new THREE.MeshBasicMaterial({ color: 0xffe2a8, toneMapped: false }), dark = M115("p135dark", { color: 0x22262c, roughness: 0.6, metalness: 0.3 }), steel = M115("p135st", { color: 0x8a9098, roughness: 0.35, metalness: 0.75 }), ledS = new THREE.MeshBasicMaterial({ color: new THREE.Color(D.c2 || "#e0b040"), toneMapped: false });
+  /* yeni tabela: duvardan 1,4 m öne (çıkıntıların 30+ cm önünde), kapının tam ortasında */ const W = Math.min(2 * half + 0.5, 10.5), Hs = 0.7, ys = 3.24, zs = 1.42;
+  Bx(dark, W + 0.12, Hs + 0.12, 0.14, 0, ys, zs); Bx(ledS, W + 0.14, 0.04, 0.04, 0, ys + Hs / 2 + 0.07, zs + 0.08); Bx(ledS, W + 0.14, 0.04, 0.04, 0, ys - Hs / 2 - 0.07, zs + 0.08);
+  for (const s of [-1, 1]) { Bx(steel, 0.07, 0.07, zs, s * (W / 2 - 0.5), ys + 0.18, zs / 2); Bx(steel, 0.05, 0.05, Math.hypot(zs, 0.5), s * (W / 2 - 0.5), ys + 0.42, zs / 2); }
+  { const sg = new THREE.Mesh(new THREE.PlaneGeometry(W, Hs), signMat115((D.ico || "🎯") + " " + (D.title || "İSTANBUL POLİGON & AV BAYİİ"), D.sub || "SİLAH · ZIRH · ATIŞ POLİGONU", D.c1 || "#1b2414", D.c2 || "#e0b040", W, Hs)); sg.position.set(0, ys, zs + 0.075); N.add(sg); const bk = sg.clone(); bk.rotation.y = Math.PI; bk.position.z = zs - 0.075; N.add(bk); }
+  /* vitrinler: ışıklı ahşap silah panoları + kaide + manken */
+  for (const s of [-1, 1]) { const x0 = s * 1.2, x1 = s * half, xc = (x0 + x1) / 2, wv = Math.abs(x1 - x0); if (wv < 1.2) continue; const bw = wv * 0.84;
+    Bx(walnut, bw, 1.55, 0.05, xc, 1.5, 0.28); Bx(led, bw, 0.03, 0.07, xc, 2.3, 0.34); Bx(led, 0.03, 1.5, 0.05, xc - bw / 2, 1.5, 0.32); Bx(led, 0.03, 1.5, 0.05, xc + bw / 2, 1.5, 0.32);
+    const M = (k, x, y, sc) => gun135(bins, k, mtx135(x, y, 0.34, 0, Math.PI / 2, 0, sc));
+    const sc = Math.min(1.5, bw * 0.55), gx = xc - s * bw * 0.14 - 0.12 * sc; M("rifle", gx, 2.05, sc); M("av", gx, 1.65, sc * 0.92); M("shotgun", gx, 1.25, sc * 0.82); M("pistol", xc - s * bw * 0.3, 0.92, 1.8); M("pistol", xc - s * bw * 0.08, 0.92, 1.8);
+    Bx(dark, bw + 0.1, 0.12, 0.42, xc, 0.53, 0.72); Bx(led, bw + 0.1, 0.02, 0.02, xc, 0.6, 0.94); gun135(bins, "ammo", mtx135(xc - bw * 0.3, 0.59, 0.72, 0, 0.2, 0, 1.4)); gun135(bins, "grenade", mtx135(xc - bw * 0.05, 0.65, 0.74, 0, 0, 0, 1.6)); gun135(bins, "grenade", mtx135(xc + bw * 0.08, 0.65, 0.7, 0, 0, 0, 1.6));
+    vestMq135(bins, xc + s * bw * 0.36, 0.72, 0, 0.78, 0.59); }
+  flush112(bins, N); N.traverse(o => { o.userData.keep93 = 1; o.userData.keep98 = 1; o.userData.noCol91 = 1; if (o.isMesh) o.castShadow = false; });
+  /* açık cam kapı: daha şeffaf, açık renkli cam */ try { const piv = Sx.B && Sx.B.door; if (piv) piv.traverse(o => { if (o.isMesh && o.geometry && o.geometry.parameters && Math.abs((o.geometry.parameters.height || 0) - 2.7) < 0.01) o.material = M115("p135door", { color: 0xcfe8f2, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.3, depthWrite: false }); }); } catch (e) { }
+  /* vitrin önündeki ağaçlar kaldırım kenarına */ polTrees135(Sx, half); }
+function polTrees135(Sx, half) { try { const g = Sx.g; g.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(g.matrixWorld).invert(), v = new THREE.Vector3();
+  for (const t of TREES) { if (Math.abs(t.x - g.position.x) > 14 || Math.abs(t.z - g.position.z) > 14) continue; v.set(t.x, 0, t.z).applyMatrix4(inv); if (Math.abs(v.x) > half + 1.4 || v.z < -0.5 || v.z > 4.2) continue;
+    const ox = t.x, oz = t.z, e = nearestEdgePt(t.x, t.z); let nx = t.x, nz = t.z; const lx = (v.x >= 0 ? 1 : -1) * (half + 1.9);
+    if (e && e.e) { const E = e.e, px = -E.dz, pz = E.dx, sd = Math.sign((t.x - e.x) * px + (t.z - e.z) * pz) || 1, cx = e.x + px * sd * ((E.hw || 4) + 0.55), cz = e.z + pz * sd * ((E.hw || 4) + 0.55); const w = new THREE.Vector3(cx, 0, cz).applyMatrix4(inv); w.x = lx; w.applyMatrix4(g.matrixWorld); nx = w.x; nz = w.z; }
+    else { const w = new THREE.Vector3(lx, 0, Math.max(3.4, v.z)).applyMatrix4(g.matrixWorld); nx = w.x; nz = w.z; }
+    if (pointInBuilding(nx, nz)) continue; t.x = nx; t.z = nz; t.y = heightAt(nx, nz); setTreeMatrix(t); for (const p of (typeof PROPS !== "undefined" ? PROPS : [])) if (p.kind === "tree" && Math.abs(p.x - ox) < 0.6 && Math.abs(p.z - oz) < 0.6) { p.x = nx; p.z = nz; } } } catch (e) { if (!P135.err++) console.warn("v135 ağaç", e); } }
+
+/* ---------------- kurulum: v.125/v.126 iç mekân işleri bittikten sonra ---------------- */
+function pol135Tick() { try { if (typeof ST115 === "undefined" || !ST115.list.length) return; const ready = (typeof SH125 === "undefined" || SH125.ok) && (typeof P126 === "undefined" || P126.shops || !(ST115.list.every(s => s.B && s.B.up125)));
+    for (const Sx of ST115.list) { if (Sx.k !== "pol") continue; polFacade135(Sx); const B = Sx.B; if (B && B.roomG && (B.up125 || typeof room125 !== "function") && ready && !P135.done.has(B)) { if (G.indoor === B) continue; polRoom135(B); } } } catch (e) { if (!P135.err++) console.warn("v135", e); } }
+/* sonradan eklenen eski parçalar (v.125 vitrin kutusu vb.) içeri sızmasın */
+function polKeep135(B) { if (!B.p135keep || B.roomG.children.length === B.p135keep.size) return; for (const o of B.roomG.children.slice()) if (!B.p135keep.has(o)) B.roomG.remove(o);
+  if (B.p135ip) { B.ip.length = 0; for (const q of B.p135ip) B.ip.push(q); } }
+if (typeof extra125 === "function") { const _ex = extra125; extra125 = function (B) { if (B && B.st115 === "pol" && P135.done.has(B)) return; return _ex.apply(this, arguments); }; }
+setInterval(() => { try { if (typeof ST115 === "undefined") return; for (const Sx of ST115.list) if (Sx.k === "pol" && Sx.B && P135.done.has(Sx.B)) { if (!Sx.B.p135ip) Sx.B.p135ip = Sx.B.ip.slice(); polKeep135(Sx.B); } } catch (e) { } }, 1000);
+setInterval(pol135Tick, 1000);
+/* kapıda: [E] İçeri Gir */
+if (typeof bldInteract === "function") { const _bi = bldInteract; bldInteract = function (w) { const r = _bi.apply(this, arguments); try { if (!G.indoor && w && G.interact && G.interact.txt && typeof BINS !== "undefined") for (const B of BINS) { if (B.st115 !== "pol") continue; if (dist(w.x, w.z, B.mx, B.mz) < 1.8) { const m = /^\[[^\]]*\]/.exec(G.interact.txt); G.interact.txt = (m ? m[0] + " " : "[E] ") + "İçeri Gir · İSTANBUL POLİGON & AV BAYİİ"; break; } } } catch (e) { } return r; }; }
+
+/* ---------------- SİLAH KULLANIMI: POLİGON'dan alınan silahlar sağdaki silah kutusunda ---------------- */
+const MAP135 = { w_tab: ["pistol", 24], w_av: ["shotgun", 10], w_nis: ["rifle", 60] };
+function wsync135(sel) { try { if (typeof W99S !== "function" || typeof sv115 !== "function") return; const S = sv115(), W = W99S(); let ch = false; for (const k in MAP135) { const [wk, am] = MAP135[k]; if ((S.own || []).includes(k) && !W.own[wk]) { W.own[wk] = 1; W.ammo[wk] = (W.ammo[wk] || 0) + am; ch = true; } }
+  if (sel && MAP135[sel] && W.own[MAP135[sel][0]]) { W.cur = MAP135[sel][0]; ch = true; try { w99Hand(); } catch (e) { } hint("🔫 " + W99[W.cur].n + " elinde · sağdaki silah kutusundan değiştir, ATEŞ ET ile kullan", 2.6); } if (ch) persist(true); } catch (e) { } }
+if (typeof stClick115 === "function") { const _sc = stClick115; stClick115 = function (dd) { try { const U = ST115.S; if (U && U.kind === "pol" && dd && dd.t === "silah" && typeof w99OpenShop === "function") { const L = w99Near135(); if (L) { stClose115(); w99OpenShop(L); return; } } } catch (e) { }
+    const k = dd && (dd.buy || dd.use); const r = _sc.apply(this, arguments); try { if (k && MAP135[k]) wsync135(k); } catch (e) { } return r; }; }
+if (typeof w99Buy === "function") { const _wb = w99Buy; w99Buy = function (key) { const r = _wb.apply(this, arguments); try { if (/^gun:/.test(key)) hint("🔫 Silah elinde · sağdaki silah kutusundan seç / değiştir · ATEŞ ET ile kullan", 2.6); } catch (e) { } return r; }; }
+setTimeout(function w135() { try { if (typeof SV !== "undefined" && SV.st115) wsync135(); else return setTimeout(w135, 3000); } catch (e) { } }, 4000);
+
+/* =====================================================================
+   ETA v.5 — proje-2 v.134 ekleri: kendi hasarlı aracınla ustaya yaklaşınca
+   "🔧 Yerinde Tamir Et" düğmesi (araçtayken) + Silahçı büyük haritada/sol panelde
+   ===================================================================== */
+/* usta yanındayken kendi aracını yerinde tamir ettir: yaya iken [E], araçtayken ekrandaki 🔧 düğmesi / E tuşu */
+function a4FixCost() { return Math.max(40, Math.round(repairCost() * 1.2)); }
+function a4FixMine() { const J = A4.tow, m = J && J.man, my = a4MyCar(); if (!m || m.gone || !my) return; const cost = a4FixCost(); if (SV.wallet < cost) { hint("Cüzdanda yeterli para yok (" + money(cost) + ")", 1.6); return; }
+  SV.wallet -= cost; try { persist(true); } catch (e) { } repairCar(my); a4Extinguish(my); my.a4ext = 0; try { sfxCash(); } catch (e) { } m.say = "Tamam usta, tertemiz oldu!"; m.sayT = 2; popText("🔧 ARACIN YERİNDE TAMİR EDİLDİ", "#ffb21a", { sub: "-" + money(cost), size: 28, life: 2 }); }
+function a4FixBtn() { let b = A4.fixB; if (!b) { const st = document.createElement("style"); st.textContent = `#a4fix{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);transform:translateX(-50%);z-index:33;display:none;border:2.5px solid #ffd27a;border-radius:16px;background:linear-gradient(#ffb21a,#c86a00);color:#1a0e00;font:900 15px "Trebuchet MS",system-ui;padding:10px 16px;box-shadow:0 4px 16px rgba(0,0,0,.55);touch-action:manipulation}#a4fix.on{display:block;animation:a4p 1.2s ease-in-out infinite}@keyframes a4p{50%{box-shadow:0 0 18px rgba(255,178,26,.9)}}`; document.head.appendChild(st);
+    b = document.createElement("button"); b.id = "a4fix"; b.addEventListener("click", e => { e.stopPropagation(); a4FixMine(); }); document.body.appendChild(b); A4.fixB = b;
+    addEventListener("keydown", e => { if ((e.code === "KeyE") && A4.fixB && A4.fixB.classList.contains("on") && G.pv) a4FixMine(); }); }
+  const J = A4.tow, m = J && J.man, my = a4MyCar(); let on = false;
+  if (m && !m.gone && my && G.pv === my && G.state === "play" && carHP(my) < 99.5 && !my.burnt && dist(my.x, my.z, m.x, m.z) < 10 && Math.hypot(my.vx, my.vz) < 2.5) on = true;
+  if (on) { const t = "🔧 Yerinde Tamir Et · " + money(a4FixCost()); if (b.textContent !== t) b.textContent = t; } b.classList.toggle("on", on); }
+/* [E] usta yanındayken kendi aracını tamir ettir */
+{ const _t4 = a4Tick; a4Tick = function (dt) { const r = _t4.apply(this, arguments); try { a4FixBtn(); } catch (e) { } return r; }; }
+setInterval(() => { try { if (G.state !== "play" && A4.fixB) A4.fixB.classList.remove("on"); } catch (e) { } }, 300);
+/* ---------------- 0) SİLAHÇI HARİTADA ---------------- */
+if (typeof TY124 !== "undefined") { TY124.gun = ["#ff5a3a", "#6a0a0a"]; TN124.gun = "Silahçı"; }
+if (typeof LEFT132 !== "undefined") LEFT132.add("gun");
+if (typeof ty124 === "function") { const _ty = ty124; ty124 = function (Q) { if (Q && (Q.k === "gun" || Q.icon === "🔫")) return "gun"; return _ty.apply(this, arguments); }; }
+function a4GunPoi() { try { if (typeof WX === "undefined" || typeof PK93 === "undefined" || !PK93.poi) return; let add = false;
+  for (const L of WX.shops) { if (!L || !L.g) continue; const name = L.name || "SİLAHÇI · AV & POLİGON", x = L.x + (L.nx || 0) * (L.D || 0) / 2, z = L.z + (L.nz || 0) * (L.D || 0) / 2; if (PK93.poi.some(q => q.k === "gun" && Math.abs(q.x - x) < 6 && Math.abs(q.z - z) < 6)) continue;
+    PK93.poi.push({ k: "gun", icon: "🔫", name: "Silahçı · " + (z > 0 && x > 1400 ? "Anadolu Yakası" : "Avrupa Yakası"), x, z, col: "#ff3a3a", t: "gun" }); add = true; }
+  if (add && typeof M124 !== "undefined") { M124.dirty = true; M124.list = []; } } catch (e) { } }
+setInterval(a4GunPoi, 2000);
 
 </script>
 </body>
